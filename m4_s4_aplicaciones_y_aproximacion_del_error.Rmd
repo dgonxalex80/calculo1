@@ -1,0 +1,113 @@
+---
+title: "Módulo 4 · Sesión 4: Aplicaciones y aproximación del error"
+output: html_document
+---
+
+# Aplicaciones y aproximación del error
+
+Aproxima $e^{0.1}$ con Maclaurin de grado 2: $1+0.1+0.1^2/2=1.105$. El valor exacto es aproximadamente 1.10517. El término omitido ayuda a estimar error, pero la garantía requiere hipótesis como el resto de Taylor.
+
+Las series permiten evaluar funciones, resolver ecuaciones diferenciales y aproximar modelos. Comprueba intervalo de convergencia: que el polinomio dé una aproximación local no implica que la serie represente la función para todo real.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Aproxima $\cos(0.2)$ usando Maclaurin de grado 2.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$P_2=1-x^2/2$.
+
+$$
+\cos(0.2)\approx1-0.02=0.98
+$$
+
+Error absoluto a lo sumo $0.2^4/24$ por serie alternante.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Aproxima $e^{-0.1}$ con Maclaurin de grado 2.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+P_2(-0.1)=1-0.1+0.005=0.905.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Usa $\sin x\approx x-x^3/6$ para aproximar $\sin(0.3)$ y acota el error con la serie alternante.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+0.3-\frac{0.3^3}{6}=0.2955
+$$
+
+Error $\le0.3^5/120=0.00002025$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Aproxima $\ln(1.2)$ con los primeros cuatro términos de la expansión de $\ln(1+x)$ y acota el error.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+0.2-\frac{0.2^2}{2}+\frac{0.2^3}{3}-\frac{0.2^4}{4}\approx0.182267
+$$
+
+Por serie alternante, error $\le0.2^5/5=0.000064$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Con el resto de Taylor, da una cota para el error de $P_3(x)=1+x+x^2/2+x^3/6$ al aproximar $e^{0.5}$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+La cuarta derivada es $e^x\le e^{0.5}$ en $[0,0.5]$.
+
+$$
+|R_3(0.5)|\le\frac{e^{0.5}(0.5)^4}{4!}=\frac{e^{0.5}}{384}\approx0.00430.
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo4.html) · [Inicio](index.html)

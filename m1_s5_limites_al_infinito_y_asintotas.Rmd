@@ -1,0 +1,119 @@
+---
+title: "Módulo 1 · Sesión 5: Límites al infinito y asíntotas"
+output: html_document
+---
+
+# Límites al infinito y asíntotas
+
+Para cocientes de polinomios, compara grados: si grado numerador menor, límite 0; si iguales, cociente de coeficientes líderes; si numerador mayor, divide por la potencia dominante y analiza.
+
+Asíntota horizontal $y=L$ si $f(x)\to L$ cuando $x\to\infty$ o $-\infty$. Puede haber distintas asíntotas a cada lado. Asíntota oblicua puede encontrarse mediante división polinómica cuando los grados difieren en uno.
+
+Ejemplo: $(3x^2+1)/(2x^2-x)\to3/2$. En cambio $\sqrt{x^2+4x+1}-x$ al infinito se racionaliza y tiende a 2.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Evalúa
+
+$$
+\lim_{x\to\infty}\frac{2x+1}{x^2+4}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+El grado del numerador es menor; límite 0.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Evalúa
+
+$$
+\lim_{x\to-\infty}\frac{5x^2-2}{3x^2+x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Divide por $x^2$; queda $5/3$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Halla las asíntotas vertical y horizontal de
+
+$$
+f(x)=\frac{3x-1}{x+2}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Asíntota vertical $x=-2$; horizontal $y=3$ en ambos infinitos.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Calcula
+
+$$
+\lim_{x\to-\infty}\frac{\sqrt{9x^2+4}}{2x+1}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Como $x<0$, extrae $|x|=-x$ de la raíz.
+
+$$
+\lim_{x\to-\infty}\frac{-\sqrt{9+4/x^2}}{2+1/x}=-\frac32
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Encuentra la asíntota oblicua de
+
+$$
+f(x)=\frac{2x^2+3x+5}{x-1}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+División polinómica: $f(x)=2x+5+10/(x-1)$. El residuo tiende a 0, asíntota $y=2x+5$.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo1.html) · [Inicio](index.html)

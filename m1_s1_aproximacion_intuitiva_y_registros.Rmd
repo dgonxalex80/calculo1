@@ -1,0 +1,119 @@
+---
+title: "Módulo 1 · Sesión 1: Aproximación intuitiva y registros"
+output: html_document
+---
+
+# Aproximación intuitiva y registros
+
+Un límite describe el valor al que se acercan las salidas $f(x)$ cuando las entradas se acercan a $a$. No exige que $f(a)$ exista ni que coincida con el límite.
+
+## Tablas y gráficas
+
+Para $f(x)=(x^2-1)/(x-1)$, la función no está definida en $x=1$, pero para $x\ne1$ se reduce a $x+1$. Al acercar $x$ a 1, los valores se acercan a 2: $\lim_{x\to1}f(x)=2$. En la gráfica hay un hueco en $(1,2)$.
+
+La tabla sugiere un resultado, pero la prueba se basa en propiedades o definición. Calcula valores a ambos lados del punto: acercarse solo desde un lado puede ocultar un salto.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Completa una tabla para $f(x)=2x+1$ con $x=1.9,1.99,2.01,2.1$ y conjetura el límite en 2.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Los valores son 4.8, 4.98, 5.02 y 5.2. El límite es 5.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Si
+
+$$
+f(x)=\begin{cases}x+2,&x\ne1\\8,&x=1\end{cases},
+$$
+
+calcula $f(1)$ y $\lim_{x\to1}f(x)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f(1)=8$ porque así se definió. Para $x\ne1$ la regla es $x+2$; el límite es 3.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Estima
+
+$$
+\lim_{x\to0}\sin x/x
+$$
+
+con $x=\pm0.1$ y $\pm0.01$, en radianes.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Los valores son aproximadamente 0.998334 y 0.999983 para ambos signos, respectivamente. Sugieren límite 1.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Determina el límite y describe la gráfica cerca de $x=2$:
+
+$$
+f(x)=\frac{x^2-4}{x-2}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Para $x\ne2$, $f(x)=x+2$. Límite 4; la gráfica es una recta con hueco en $(2,4)$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Considera
+
+$$
+g(x)=\begin{cases}2,&x<0\\4,&x\ge0\end{cases}.
+$$
+
+¿Qué mostrarían tablas desde izquierda y derecha? ¿Existe el límite en cero?
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+A la izquierda los valores son siempre 2; a la derecha, siempre 4. Los límites laterales difieren, así que no existe límite bilateral.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo1.html) · [Inicio](index.html)

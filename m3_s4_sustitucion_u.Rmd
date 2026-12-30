@@ -1,0 +1,137 @@
+---
+title: "Módulo 3 · Sesión 4: Sustitución u"
+output: html_document
+---
+
+# Sustitución u
+
+Si el integrando contiene una función y su derivada, toma $u=g(x)$, $du=g'(x)dx$. Ejemplo $\int 2x\cos(x^2)dx$: $u=x^2$, resultado $\sin(x^2)+C$.
+
+En integral definida, cambia también límites o vuelve a variable $x$ al final. Para
+
+$$
+\int_0^1 2x e^{x^2}dx,
+$$
+
+límites en $u$ son 0 y 1; integral $e-1$.
+
+La sustitución deshace la regla de la cadena; busca una derivada interna proporcional.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Evalúa
+
+$$
+\int 3x^2(x^3+1)^5\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=x^3+1$, $du=3x^2dx$.
+
+$$
+\frac{(x^3+1)^6}{6}+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Calcula
+
+$$
+\int 5\cos(5x)\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Con $u=5x$, resulta $\sin(5x)+C$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Integra
+
+$$
+\int \frac{2x}{1+x^2}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=1+x^2$, $du=2x\,dx$.
+
+$$
+\ln(1+x^2)+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Calcula
+
+$$
+\int_0^2x\sqrt{1+x^2}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=1+x^2$, límites 1 y 5, $x\,dx=du/2$.
+
+$$
+\frac12\int_1^5u^{1/2}du=\frac{5\sqrt5-1}{3}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Evalúa
+
+$$
+\int x^3e^{x^2}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=x^2$, $x^3dx=u\,du/2$. Integra por partes $u e^u$.
+
+$$
+\frac12e^{x^2}(x^2-1)+C
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

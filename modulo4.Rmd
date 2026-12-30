@@ -1,0 +1,15 @@
+---
+title: "Módulo 4 · Series"
+output: html_document
+---
+
+# Series
+
+El programa oficial organiza este módulo dentro de Cálculo I. Estudia las sesiones en orden; cada página incluye intuición, fórmulas, procedimientos y aplicaciones. Usa el enlace **Ejercicios** para ir directamente a la práctica escalonada.
+
+## Sesiones
+
+- [1. Sucesiones y series numéricas](m4_s1_sucesiones_y_series_numericas.html) · [Ejercicios](m4_s1_sucesiones_y_series_numericas.html#practica-escalonada)
+- [2. Series de potencias y radio de convergencia](m4_s2_series_de_potencias_y_radio_de_convergencia.html) · [Ejercicios](m4_s2_series_de_potencias_y_radio_de_convergencia.html#practica-escalonada)
+- [3. Taylor y Maclaurin](m4_s3_taylor_y_maclaurin.html) · [Ejercicios](m4_s3_taylor_y_maclaurin.html#practica-escalonada)
+- [4. Aplicaciones y aproximación del error](m4_s4_aplicaciones_y_aproximacion_del_error.html) · [Ejercicios](m4_s4_aplicaciones_y_aproximacion_del_error.html#practica-escalonada)

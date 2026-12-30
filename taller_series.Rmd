@@ -1,0 +1,95 @@
+---
+title: "Taller · series e integración conceptual"
+output: html_document
+---
+
+# 1. Serie geométrica
+
+Decide si
+
+$$
+\sum_{n=0}^\infty(3/5)^n
+$$
+
+converge y halla su suma.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Es geométrica con $|r|<1$, converge y suma $1/(1-3/5)=5/2$.
+
+</details>
+
+# 2. Criterio del término
+
+¿Puede converger
+
+$$
+\sum_{n=1}^\infty n/(n+1)
+$$
+
+?
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+No. El término general tiende a 1, no a cero; por la prueba del término diverge.
+
+</details>
+
+# 3. Radio e intervalo
+
+Encuentra radio e intervalo de convergencia de
+
+$$
+\sum_{n=1}^\infty x^n/n.
+$$
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+La prueba de razón da $|x|<1$; analiza $x=1$ y $x=-1$ por separado.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Radio $R=1$. En $x=1$, serie armónica diverge; en $x=-1$, armónica alternante converge. Intervalo $[-1,1)$.
+
+</details>
+
+# 4. Maclaurin
+
+Escribe polinomio de Maclaurin de grado 4 para $e^x$ y aproxima $e^{0.2}$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$P_4=1+x+x^2/2+x^3/6+x^4/24$. En $x=0.2$: aproximadamente $1.2214$.
+
+</details>
+
+# 5. Taller integrador
+
+Una concentración de fármaco es $C(t)=t e^{-t}$, $t\ge0$.
+
+(a) Encuentra el instante de concentración máxima. (b) Calcula el área acumulada
+
+$$
+\int_0^\infty C(t)dt.
+$$
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Para máximo, deriva. Para integral, integra por partes y evalúa como límite impropio.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$C'=e^{-t}(1-t)$, máximo en $t=1$; $C(1)=1/e$. La integral es $[-(t+1)e^{-t}]_0^\infty=1$. Se supone que el modelo aplica en el intervalo y que $t$ está en la unidad de tiempo usada.
+
+</details>

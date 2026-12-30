@@ -1,0 +1,115 @@
+---
+title: "Módulo 2 · Sesión 1: Definición de derivada y cociente de diferencias"
+output: html_document
+---
+
+# Definición de derivada y cociente de diferencias
+
+La tasa media de cambio de $f$ entre $x$ y $x+h$ es $[f(x+h)-f(x)]/h$. La derivada es el límite cuando $h\to0$, si existe:
+
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h.$$
+
+Para $f(x)=x^2$, el cociente es $2x+h$ y su límite es $2x$. La derivada mide tasa instantánea; sus unidades son unidades de salida por unidad de entrada.
+
+Una función derivable es continua, pero una continua puede no ser derivable (por ejemplo $|x|$ en cero, por la esquina).
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Calcula el cociente de diferencias de $f(x)=5x-2$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{5(x+h)-2-(5x-2)}h=5
+$$
+
+El límite es 5.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Calcula la tasa media de cambio de $f(x)=x^2+1$ entre 1 y 3.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{10-2}{3-1}=4
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Usa la definición para encontrar $f'(x)$ si $f(x)=x^2+3x$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{f(x+h)-f(x)}h=2x+h+3
+$$
+
+Tomando $h\to0$, $f'(x)=2x+3$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Usa la definición para derivar $f(x)=1/x$, con $x\ne0$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{1/(x+h)-1/x}{h}=-\frac1{x(x+h)}
+$$
+
+Por tanto, $f'(x)=-1/x^2$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Determina si $f(x)=|x-2|$ es derivable en $x=2$ usando cocientes laterales.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{|2+h-2|-0}{h}=\frac{|h|}{h}
+$$
+
+El límite izquierdo es $-1$ y el derecho $1$; no existe la derivada.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo2.html) · [Inicio](index.html)

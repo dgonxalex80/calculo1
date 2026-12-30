@@ -1,0 +1,1392 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Docker",
+    "section": "",
+    "text": "1 Docker: Guía práctica ampliada\nEste sitio resume y adapta los conceptos centrales de Docker: Up & Running (referencia local: books/Docker.pdf) y del artículo “Dockerize a Legacy App” (books/docker-article.pdf) a un formato práctico en español, con foco en comprender qué problema resuelve Docker y cómo aplicarlo en proyectos reales.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#cómo-usar-este-book",
+    "href": "index.html#cómo-usar-este-book",
+    "title": "Docker",
+    "section": "1.1 Cómo usar este book",
+    "text": "1.1 Cómo usar este book\n\nSi estás empezando, sigue los capítulos en orden.\nSi ya usas Docker, ve directo a 09, 10 y 11 para migración, operación e integración CI/CD.\nCada capítulo combina concepto + comandos + ejemplo corto.\nEn los capítulos ampliados encontrarás bloques de laboratorio con interacciones reales de Docker CLI.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#estructura-del-contenido",
+    "href": "index.html#estructura-del-contenido",
+    "title": "Docker",
+    "section": "1.2 Estructura del contenido",
+    "text": "1.2 Estructura del contenido\n\nIntroducción a Docker\nComandos principales\nMigración de aplicaciones legacy\nFundamentos operativos\nDocker + GitHub + GitHub Actions\nEjemplo Shiny con R\nEjemplo Python 3.10\nFlujo de trabajo Docker\nDiseño de imágenes\nOperación en producción\nResumen",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#objetivos-de-aprendizaje",
+    "href": "index.html#objetivos-de-aprendizaje",
+    "title": "Docker",
+    "section": "1.3 Objetivos de aprendizaje",
+    "text": "1.3 Objetivos de aprendizaje\n\nEntender por qué Docker acelera la entrega de software.\nDiferenciar contenedor vs máquina virtual.\nConstruir y ejecutar imágenes de forma reproducible.\nPersistir datos correctamente usando volúmenes.\nDiseñar imágenes más pequeñas, seguras y trazables.\nOperar contenedores con criterios de producción.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#estructura-del-proyecto",
+    "href": "index.html#estructura-del-proyecto",
+    "title": "Docker",
+    "section": "1.4 Estructura del proyecto",
+    "text": "1.4 Estructura del proyecto\n\nEstructura de carpetas\nBOOK-DOCKER/\n├── index.qmd\n├── chapters/\n│   ├── 01-introduccion-docker.qmd\n│   ├── 02-comandos-principales.qmd\n│   ├── 03-ejemplo-shiny-r.qmd\n│   ├── 04-ejemplo-python310.qmd\n│   ├── 05-Resumen.qmd\n│   ├── 06-flujo-de-trabajo.qmd\n│   ├── 07-diseno-de-imagenes.qmd\n│   ├── 08-operacion-en-produccion.qmd\n│   ├── 09-migracion-legacy.qmd\n│   ├── 10-fundamentos-operativos.qmd\n│   └── 11-docker-github-actions.qmd\n├── examples/\n│   ├── shiny-r/\n│   └── python310/\n└── _quarto.yml",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#vista-local",
+    "href": "index.html#vista-local",
+    "title": "Docker",
+    "section": "1.5 Vista local",
+    "text": "1.5 Vista local\nquarto preview\nCuando guardas cambios, Quarto recompila y actualiza la vista automáticamente.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html",
+    "href": "chapters/01-introduccion-docker.html",
+    "title": "2  Introducción a Docker",
+    "section": "",
+    "text": "2.1 Contexto: ¿por qué Docker tuvo tanta adopción?\nUno de los problemas clásicos en software es: “en mi máquina funciona”. Docker surge como respuesta práctica a esa fricción entre desarrollo, pruebas y producción.\nLa idea central del libro es que Docker no es sólo una herramienta de empaquetado, sino un cambio de flujo de trabajo: construyes un artefacto ejecutable (imagen) y lo promueves entre entornos con menos variabilidad.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#qué-es-docker",
+    "href": "chapters/01-introduccion-docker.html#qué-es-docker",
+    "title": "2  Introducción a Docker",
+    "section": "2.2 ¿Qué es Docker?",
+    "text": "2.2 ¿Qué es Docker?\nDocker es una plataforma para construir, distribuir y ejecutar aplicaciones en contenedores.\nUn contenedor empaqueta:\n\nCódigo de aplicación.\nRuntime (por ejemplo Python, R, Node).\nDependencias del sistema necesarias.\nConfiguración mínima de ejecución.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#contenedor-o-máquina-virtual",
+    "href": "chapters/01-introduccion-docker.html#contenedor-o-máquina-virtual",
+    "title": "2  Introducción a Docker",
+    "section": "2.4 ¿Contenedor o máquina virtual?",
+    "text": "2.4 ¿Contenedor o máquina virtual?\nUn punto clave del libro es diferenciar ambos modelos:\n\nUna VM virtualiza hardware y ejecuta su propio sistema operativo completo.\nUn contenedor comparte el kernel del host y aísla procesos.\n\nConsecuencia práctica:\n\nVM: mayor aislamiento, más costo en recursos.\nContenedor: menor sobrecarga, inicio más rápido, alta densidad por host.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#conceptos-base",
+    "href": "chapters/01-introduccion-docker.html#conceptos-base",
+    "title": "2  Introducción a Docker",
+    "section": "2.6 Conceptos base",
+    "text": "2.6 Conceptos base\n\n\n\nMapa de conceptos Docker\n\n\n\nImagen: plantilla inmutable para crear contenedores.\nContenedor: instancia en ejecución de una imagen.\nDockerfile: receta declarativa para construir una imagen.\nRegistry: repositorio remoto de imágenes (Docker Hub, GHCR, ECR, etc.).\nVolumen: almacenamiento persistente fuera del contenedor.\nRed Docker: comunicación aislada entre contenedores.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#la-promesa-de-docker-adaptada-del-libro",
+    "href": "chapters/01-introduccion-docker.html#la-promesa-de-docker-adaptada-del-libro",
+    "title": "2  Introducción a Docker",
+    "section": "2.7 La promesa de Docker (adaptada del libro)",
+    "text": "2.7 La promesa de Docker (adaptada del libro)\nDocker aporta valor cuando se usa para:\n\nReducir diferencias entre entornos.\nMejorar colaboración entre desarrollo y operaciones.\nEstandarizar empaquetado y despliegue.\nFacilitar rollback al trabajar con imágenes versionadas.\nImpulsar prácticas de aplicaciones más inmutables y reproducibles.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#lo-que-docker-no-reemplaza-por-sí-solo",
+    "href": "chapters/01-introduccion-docker.html#lo-que-docker-no-reemplaza-por-sí-solo",
+    "title": "2  Introducción a Docker",
+    "section": "2.9 Lo que Docker no reemplaza por sí solo",
+    "text": "2.9 Lo que Docker no reemplaza por sí solo\nSegún el enfoque del libro, Docker no es una solución total aislada. Suele convivir con:\n\nCI/CD.\nMonitoreo.\nGestión de secretos.\nOrquestación (Compose, Swarm, Kubernetes).\nPolíticas de seguridad y gobierno.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#flujo-mínimo-end-to-end",
+    "href": "chapters/01-introduccion-docker.html#flujo-mínimo-end-to-end",
+    "title": "2  Introducción a Docker",
+    "section": "2.10 Flujo mínimo end-to-end",
+    "text": "2.10 Flujo mínimo end-to-end\n\nDefinir Dockerfile.\nConstruir imagen con docker build.\nEjecutar y validar con docker run.\nEtiquetar (docker tag) y publicar (docker push).\nDesplegar esa misma imagen en el entorno destino.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#ejemplo-muy-simple",
+    "href": "chapters/01-introduccion-docker.html#ejemplo-muy-simple",
+    "title": "2  Introducción a Docker",
+    "section": "2.11 Ejemplo muy simple",
+    "text": "2.11 Ejemplo muy simple\ndocker pull nginx:latest\ndocker run --name web-demo -d -p 8080:80 nginx:latest\ndocker ps\ndocker rm -f web-demo\nQué muestra este ejemplo:\n\nDescarga una imagen desde registry.\nCrea un contenedor aislado.\nPublica un puerto para acceso local.\nLimpia recursos al terminar.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#buenas-prácticas-iniciales",
+    "href": "chapters/01-introduccion-docker.html#buenas-prácticas-iniciales",
+    "title": "2  Introducción a Docker",
+    "section": "2.12 Buenas prácticas iniciales",
+    "text": "2.12 Buenas prácticas iniciales\n\nEvita latest en producción; usa tags versionados.\nDiseña contenedores efímeros y sin estado interno crítico.\nMantén imágenes pequeñas y con pocas dependencias.\nEjecuta procesos con usuario no root cuando sea posible.\nUsa .dockerignore para reducir contexto de construcción.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html",
+    "href": "chapters/02-comandos-principales.html",
+    "title": "3  Comandos principales",
+    "section": "",
+    "text": "3.1 Mapa conceptual (según Docker: Up & Running)\nEste capítulo amplía la chuleta de comandos con un flujo práctico que conecta cada función.\nLos comandos se entienden mejor por ciclo de vida:",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#diagnóstico-del-entorno",
+    "href": "chapters/02-comandos-principales.html#diagnóstico-del-entorno",
+    "title": "3  Comandos principales",
+    "section": "3.2 1) Diagnóstico del entorno",
+    "text": "3.2 1) Diagnóstico del entorno\ndocker version\ndocker info\n\ndocker version: versión de cliente y daemon.\ndocker info: estado del motor, drivers, recursos y configuración.\n\nEjercicio corto:\ndocker version\ndocker info | head -n 25",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#trabajo-con-imágenes",
+    "href": "chapters/02-comandos-principales.html#trabajo-con-imágenes",
+    "title": "3  Comandos principales",
+    "section": "3.3 2) Trabajo con imágenes",
+    "text": "3.3 2) Trabajo con imágenes\ndocker pull nginx:latest\ndocker images\ndocker build -t mi-app:1.0 .\ndocker tag mi-app:1.0 mi-org/mi-app:1.0\ndocker rmi mi-app:1.0\n\npull: descarga imagen remota.\nbuild: construye desde Dockerfile.\ntag: crea otra etiqueta para distribución.\nrmi: elimina imagen local.\n\nEjercicio corto:\ndocker pull alpine:latest\ndocker images | grep alpine\ndocker rmi alpine:latest",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#ciclo-de-vida-de-contenedores",
+    "href": "chapters/02-comandos-principales.html#ciclo-de-vida-de-contenedores",
+    "title": "3  Comandos principales",
+    "section": "3.4 3) Ciclo de vida de contenedores",
+    "text": "3.4 3) Ciclo de vida de contenedores\ndocker run --name web -d -p 8080:80 nginx:latest\ndocker ps\ndocker ps -a\ndocker stop web\ndocker start web\ndocker restart web\ndocker rm web\n\nrun: crea y ejecuta.\nps: lista ejecución actual.\nstop/start/restart: control de ciclo de vida.\nrm: borra contenedor detenido.\n\nEjercicio corto:\ndocker run --name demo-nginx -d -p 8080:80 nginx:latest\ndocker ps\ndocker stop demo-nginx\ndocker rm demo-nginx",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#logs-e-inspección",
+    "href": "chapters/02-comandos-principales.html#logs-e-inspección",
+    "title": "3  Comandos principales",
+    "section": "3.5 4) Logs e inspección",
+    "text": "3.5 4) Logs e inspección\ndocker logs web\ndocker logs -f web\ndocker exec -it web /bin/sh\ndocker inspect web\n\nlogs: salida estándar del proceso principal.\nexec: ejecutar comandos dentro del contenedor.\ninspect: metadata completa en JSON.\n\nEjercicio corto:\ndocker run --name demo-logs -d nginx:latest\ndocker logs demo-logs\ndocker inspect demo-logs --format '{{.State.Status}}'\ndocker rm -f demo-logs",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#volúmenes-persistencia",
+    "href": "chapters/02-comandos-principales.html#volúmenes-persistencia",
+    "title": "3  Comandos principales",
+    "section": "3.6 5) Volúmenes (persistencia)",
+    "text": "3.6 5) Volúmenes (persistencia)\ndocker volume create datos_app\ndocker volume ls\ndocker volume inspect datos_app\ndocker volume rm datos_app\nMontaje típico:\ndocker run -d --name db \\\n  -v datos_app:/var/lib/postgresql/data \\\n  -e POSTGRES_PASSWORD=segura \\\n  postgres:16\nEjercicio corto:\ndocker volume create demo_data\ndocker run --rm -v demo_data:/data alpine sh -c \"echo hola &gt; /data/mensaje.txt\"\ndocker run --rm -v demo_data:/data alpine cat /data/mensaje.txt\ndocker volume rm demo_data",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#redes-comunicación-entre-contenedores",
+    "href": "chapters/02-comandos-principales.html#redes-comunicación-entre-contenedores",
+    "title": "3  Comandos principales",
+    "section": "3.7 6) Redes (comunicación entre contenedores)",
+    "text": "3.7 6) Redes (comunicación entre contenedores)\ndocker network create red_app\ndocker network ls\ndocker network inspect red_app\ndocker network rm red_app\nConectar contenedor a red:\ndocker run -d --name api --network red_app mi-api:1.0\nEjercicio corto:\ndocker network create demo_net\ndocker run -d --name demo-db --network demo_net postgres:16\ndocker network inspect demo_net --format '{{len .Containers}} contenedores conectados'\ndocker rm -f demo-db\ndocker network rm demo_net",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#limpieza-de-recursos",
+    "href": "chapters/02-comandos-principales.html#limpieza-de-recursos",
+    "title": "3  Comandos principales",
+    "section": "3.8 7) Limpieza de recursos",
+    "text": "3.8 7) Limpieza de recursos\ndocker system df\ndocker image prune -f\ndocker container prune -f\ndocker volume prune -f\ndocker system prune -f\nUsa prune con cuidado en equipos compartidos o con múltiples proyectos.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#compose-para-apps-multi-servicio",
+    "href": "chapters/02-comandos-principales.html#compose-para-apps-multi-servicio",
+    "title": "3  Comandos principales",
+    "section": "3.9 8) Compose para apps multi-servicio",
+    "text": "3.9 8) Compose para apps multi-servicio\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f\ndocker compose down\nEjemplo docker-compose.yml mínimo:\nservices:\n  web:\n    image: nginx:latest\n    ports:\n      - \"8080:80\"",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#comandos-útiles-que-suelen-olvidarse",
+    "href": "chapters/02-comandos-principales.html#comandos-útiles-que-suelen-olvidarse",
+    "title": "3  Comandos principales",
+    "section": "3.10 9) Comandos útiles que suelen olvidarse",
+    "text": "3.10 9) Comandos útiles que suelen olvidarse\ndocker cp contenedor:/ruta/archivo.txt ./archivo.txt\ndocker stats\ndocker top web\ndocker events\n\ncp: copiar archivos entre host y contenedor.\nstats: uso de CPU/memoria en vivo.\ntop: procesos dentro de un contenedor.\nevents: eventos del daemon en tiempo real.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html",
+    "href": "chapters/03-ejemplo-shiny-r.html",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "",
+    "text": "7.1 Objetivo\nEste ejemplo muestra el ciclo completo para empaquetar una app Shiny mínima con Docker.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#objetivo",
+    "href": "chapters/03-ejemplo-shiny-r.html#objetivo",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "",
+    "text": "Crear una imagen reproducible para una app R Shiny.\nEjecutarla localmente sin instalar R ni paquetes en el host.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#estructura",
+    "href": "chapters/03-ejemplo-shiny-r.html#estructura",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.2 Estructura",
+    "text": "7.2 Estructura\n\nexamples/shiny-r/app.R\nexamples/shiny-r/Dockerfile",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#código-de-la-app",
+    "href": "chapters/03-ejemplo-shiny-r.html#código-de-la-app",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.3 Código de la app",
+    "text": "7.3 Código de la app\n# examples/shiny-r/app.R\nlibrary(shiny)\n\n# Interfaz: título, control deslizante y área del gráfico.\nui &lt;- fluidPage(\n  titlePanel(\"Shiny en Docker\"),\n  sidebarLayout(\n    sidebarPanel(\n      sliderInput(\"n\", \"Número de observaciones:\", min = 10, max = 500, value = 100)\n    ),\n    mainPanel(\n      plotOutput(\"hist\")\n    )\n  )\n)\n\n# Lógica del servidor: genera un histograma con n valores aleatorios.\nserver &lt;- function(input, output) {\n  output$hist &lt;- renderPlot({\n    hist(rnorm(input$n), col = \"steelblue\", border = \"white\")\n  })\n}\n\n# Arranca la aplicación uniendo UI + servidor.\nshinyApp(ui = ui, server = server)",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#dockerfile",
+    "href": "chapters/03-ejemplo-shiny-r.html#dockerfile",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.4 Dockerfile",
+    "text": "7.4 Dockerfile\n# examples/shiny-r/Dockerfile\nFROM rocker/shiny:4.3.2\n\n# Instala dependencia de la app.\nRUN R -e \"install.packages('shiny', repos='https://cloud.r-project.org')\"\n\n# Copia la app al directorio servido por Shiny Server.\nCOPY app.R /srv/shiny-server/app.R\n\n# Puerto por defecto de Shiny Server.\nEXPOSE 3838\n\n# Comando de arranque del servidor.\nCMD [\"/usr/bin/shiny-server\"]",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#construcción-y-ejecución",
+    "href": "chapters/03-ejemplo-shiny-r.html#construcción-y-ejecución",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.5 Construcción y ejecución",
+    "text": "7.5 Construcción y ejecución\nDesde examples/shiny-r:\ndocker build -t shiny-docker:1.0 .\ndocker run --rm -p 3838:3838 shiny-docker:1.0\nAbrir: http://localhost:3838",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#verificación-rápida",
+    "href": "chapters/03-ejemplo-shiny-r.html#verificación-rápida",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.6 Verificación rápida",
+    "text": "7.6 Verificación rápida\ndocker ps\ndocker logs &lt;container_id&gt;\nDebes ver el contenedor en ejecución y logs de inicio de Shiny Server.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#prácticas-de-mejora",
+    "href": "chapters/03-ejemplo-shiny-r.html#prácticas-de-mejora",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.7 Prácticas de mejora",
+    "text": "7.7 Prácticas de mejora\n\nFijar versiones de paquetes R para mayor reproducibilidad.\nAñadir HEALTHCHECK para validar disponibilidad.\nEjecutar escaneo de vulnerabilidades de imagen en CI.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#problemas-comunes",
+    "href": "chapters/03-ejemplo-shiny-r.html#problemas-comunes",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.8 Problemas comunes",
+    "text": "7.8 Problemas comunes\n\nPuerto ocupado: cambia a -p 3839:3838.\nDependencia faltante: instalar en el Dockerfile.\nApp no carga: revisar docker logs y ubicación de app.R.",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html",
+    "href": "chapters/04-ejemplo-python310.html",
+    "title": "8  Ejemplo: App Python",
+    "section": "",
+    "text": "8.1 Objetivo\nEste ejemplo usa Flask con python:3.10-slim para mostrar una contenerización simple y reproducible.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#objetivo",
+    "href": "chapters/04-ejemplo-python310.html#objetivo",
+    "title": "8  Ejemplo: App Python",
+    "section": "",
+    "text": "Empaquetar una API/web mínima en una imagen.\nEjecutar la app sin depender del Python instalado en el host.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#estructura",
+    "href": "chapters/04-ejemplo-python310.html#estructura",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.2 Estructura",
+    "text": "8.2 Estructura\n\nexamples/python310/app.py\nexamples/python310/requirements.txt\nexamples/python310/Dockerfile",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#código-de-la-app",
+    "href": "chapters/04-ejemplo-python310.html#código-de-la-app",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.3 Código de la app",
+    "text": "8.3 Código de la app\n# examples/python310/app.py\nfrom flask import Flask\n\n# Crea la aplicación Flask.\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef hello():\n    # Endpoint básico para comprobar que el servicio está vivo.\n    return \"Hola desde una app Python 3.10 en Docker\"\n\n\nif __name__ == \"__main__\":\n    # 0.0.0.0 permite acceso desde fuera del contenedor.\n    app.run(host=\"0.0.0.0\", port=8000)",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#dependencias",
+    "href": "chapters/04-ejemplo-python310.html#dependencias",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.4 Dependencias",
+    "text": "8.4 Dependencias\n# examples/python310/requirements.txt\nflask==3.0.3",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#dockerfile",
+    "href": "chapters/04-ejemplo-python310.html#dockerfile",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.5 Dockerfile",
+    "text": "8.5 Dockerfile\n# examples/python310/Dockerfile\nFROM python:3.10-slim\n\n# Evita archivos .pyc y mejora salida de logs en contenedor.\nENV PYTHONDONTWRITEBYTECODE=1\nENV PYTHONUNBUFFERED=1\n\n# Directorio de trabajo dentro de la imagen.\nWORKDIR /app\n\n# Instala dependencias primero para aprovechar caché de build.\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\n# Copia el código de la app.\nCOPY app.py .\n\n# Puerto expuesto por Flask.\nEXPOSE 8000\n\n# Comando de inicio.\nCMD [\"python\", \"app.py\"]",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#construcción-y-ejecución",
+    "href": "chapters/04-ejemplo-python310.html#construcción-y-ejecución",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.6 Construcción y ejecución",
+    "text": "8.6 Construcción y ejecución\nDesde examples/python310:\ndocker build -t python310-docker:1.0 .\ndocker run --rm -p 8000:8000 python310-docker:1.0\nAbrir: http://localhost:8000",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#verificación-rápida",
+    "href": "chapters/04-ejemplo-python310.html#verificación-rápida",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.7 Verificación rápida",
+    "text": "8.7 Verificación rápida\ndocker ps\ndocker logs &lt;container_id&gt;\ncurl http://localhost:8000\nSalida esperada de curl: Hola desde una app Python 3.10 en Docker.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#prácticas-de-mejora",
+    "href": "chapters/04-ejemplo-python310.html#prácticas-de-mejora",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.8 Prácticas de mejora",
+    "text": "8.8 Prácticas de mejora\n\nEjecutar con usuario no root.\nSeparar entorno de build/runtime (multi-stage) cuando aplique.\nAñadir endpoint /health para health checks.\nIntegrar pruebas automáticas en pipeline.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#problemas-comunes",
+    "href": "chapters/04-ejemplo-python310.html#problemas-comunes",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.9 Problemas comunes",
+    "text": "8.9 Problemas comunes\n\nPuerto en uso: cambiar a -p 8001:8000.\nError de dependencias: revisar requirements.txt.\nCambios no reflejados: reconstruir imagen (docker build) antes de correr.",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html",
+    "href": "chapters/06-flujo-de-trabajo.html",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "",
+    "text": "9.1 1) Etapas del flujo\nEste capítulo describe el flujo recomendado por el enfoque del libro: empaquetar una vez y promover el mismo artefacto.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#etapas-del-flujo",
+    "href": "chapters/06-flujo-de-trabajo.html#etapas-del-flujo",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "",
+    "text": "Flujo de trabajo Docker\n\n\n\nDesarrollar y probar código.\nConstruir imagen (docker build).\nEjecutar pruebas sobre la imagen.\nEtiquetar versión + hash de commit.\nPublicar en registry.\nDesplegar por tag inmutable.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#build-una-vez-deploy-muchas-veces",
+    "href": "chapters/06-flujo-de-trabajo.html#build-una-vez-deploy-muchas-veces",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.2 2) Build una vez, deploy muchas veces",
+    "text": "9.2 2) Build una vez, deploy muchas veces\ndocker build -t mi-org/mi-app:1.4.0 .\ndocker tag mi-org/mi-app:1.4.0 mi-org/mi-app:sha-8f2c1d4\ndocker push mi-org/mi-app:1.4.0\ndocker push mi-org/mi-app:sha-8f2c1d4\nEsto evita recompilar distinto en cada ambiente.\nEste principio aparece de forma fuerte en Docker: Up & Running: separar la responsabilidad de construir (desarrollo/CI) de la de operar (release/infra) usando el registry como punto de handoff.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#convención-de-tags-sugerida",
+    "href": "chapters/06-flujo-de-trabajo.html#convención-de-tags-sugerida",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.4 3) Convención de tags sugerida",
+    "text": "9.4 3) Convención de tags sugerida\n\n1.4.0: versión de negocio (legible).\nsha-8f2c1d4: identificador inmutable de código.\nlatest: opcional para desarrollo, evitar en producción crítica.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#pipeline-cicd-mínimo",
+    "href": "chapters/06-flujo-de-trabajo.html#pipeline-cicd-mínimo",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.5 4) Pipeline CI/CD mínimo",
+    "text": "9.5 4) Pipeline CI/CD mínimo\nCommit -&gt; Build -&gt; Test -&gt; Scan -&gt; Push -&gt; Deploy -&gt; Verify\nControles recomendados:\n\nBuild: falla si Dockerfile no compila.\nTest: unitarias + integración.\nScan: vulnerabilidades de dependencias/base image.\nDeploy: promoción por tag inmutable.\nVerify: smoke test después de desplegar.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#configuración-y-secretos",
+    "href": "chapters/06-flujo-de-trabajo.html#configuración-y-secretos",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.6 5) Configuración y secretos",
+    "text": "9.6 5) Configuración y secretos\nSeparar artefacto de configuración:\n\nVariables de entorno para parámetros operativos.\nSecretos fuera de Git e imagen.\nConfigs por entorno sin reconstruir imagen.\n\nEjemplo:\ndocker run -d --name api \\\n  -e APP_ENV=prod \\\n  -e DB_HOST=db.internal \\\n  -p 8000:8000 \\\n  mi-org/mi-app:1.4.0",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#estrategias-de-despliegue",
+    "href": "chapters/06-flujo-de-trabajo.html#estrategias-de-despliegue",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.7 6) Estrategias de despliegue",
+    "text": "9.7 6) Estrategias de despliegue\n\nRolling update: reemplazo gradual.\nBlue/Green: dos entornos paralelos, corte controlado.\nCanary: porcentaje pequeño de tráfico primero.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#anti-patrones-frecuentes",
+    "href": "chapters/06-flujo-de-trabajo.html#anti-patrones-frecuentes",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.8 7) Anti-patrones frecuentes",
+    "text": "9.8 7) Anti-patrones frecuentes\n\nArreglos manuales con docker exec en producción.\nGuardar estado de negocio dentro del contenedor.\nMezclar build tools pesadas en imagen final.\nNo tener rollback definido.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#ejercicio-práctico",
+    "href": "chapters/06-flujo-de-trabajo.html#ejercicio-práctico",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.9 8) Ejercicio práctico",
+    "text": "9.9 8) Ejercicio práctico\n# 1. Construir\ndocker build -t demo-flow:1.0 .\n\n# 2. Etiquetar\ndocker tag demo-flow:1.0 demo-flow:sha-local\n\n# 3. Ejecutar\ndocker run --rm -p 8000:8000 demo-flow:1.0\nObjetivo: practicar la relación entre build, tag y ejecución.",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html",
+    "href": "chapters/07-diseno-de-imagenes.html",
+    "title": "10  Diseño de imágenes",
+    "section": "",
+    "text": "10.1 Principios de una buena imagen\nUna idea fuerte del libro es que la calidad de tu operación depende de la calidad de tus imágenes.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#principios-de-una-buena-imagen",
+    "href": "chapters/07-diseno-de-imagenes.html#principios-de-una-buena-imagen",
+    "title": "10  Diseño de imágenes",
+    "section": "",
+    "text": "Inmutable: no se modifica en caliente.\nReproducible: mismo Dockerfile, mismo resultado esperado.\nPequeña: menos superficie de ataque y despliegue más rápido.\nExplícita: dependencias y versiones claras.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#anatomía-de-un-dockerfile",
+    "href": "chapters/07-diseno-de-imagenes.html#anatomía-de-un-dockerfile",
+    "title": "10  Diseño de imágenes",
+    "section": "10.2 Anatomía de un Dockerfile",
+    "text": "10.2 Anatomía de un Dockerfile\nInstrucciones comunes:\n\nFROM: imagen base.\nWORKDIR: directorio de trabajo.\nCOPY: copia de archivos.\nRUN: ejecuta pasos de build.\nENV: variables de entorno.\nEXPOSE: puerto documentado.\nCMD/ENTRYPOINT: proceso principal.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#ejemplo-multi-stage",
+    "href": "chapters/07-diseno-de-imagenes.html#ejemplo-multi-stage",
+    "title": "10  Diseño de imágenes",
+    "section": "10.3 Ejemplo multi-stage",
+    "text": "10.3 Ejemplo multi-stage\nFROM python:3.10-slim AS builder\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --prefix=/install --no-cache-dir -r requirements.txt\n\nFROM python:3.10-slim\nWORKDIR /app\nCOPY --from=builder /install /usr/local\nCOPY app.py .\nRUN useradd -r -u 10001 appuser\nUSER appuser\nEXPOSE 8000\nCMD [\"python\", \"app.py\"]\nVentajas:\n\nReduce peso final.\nExcluye herramientas de compilación del runtime.\nMejora postura de seguridad.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#orden-de-capas-y-caché",
+    "href": "chapters/07-diseno-de-imagenes.html#orden-de-capas-y-caché",
+    "title": "10  Diseño de imágenes",
+    "section": "10.4 Orden de capas y caché",
+    "text": "10.4 Orden de capas y caché\nPara acelerar builds:\n\nCopia primero archivos de dependencias.\nInstala dependencias.\nCopia código de app al final.\n\nEsto evita reinstalar paquetes si sólo cambió el código.\nConcepto clave del libro: una imagen es una pila de capas (layers). Por eso, cambios pequeños deben afectar pocas capas para acelerar build/pull/push.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#dockerignore-recomendado",
+    "href": "chapters/07-diseno-de-imagenes.html#dockerignore-recomendado",
+    "title": "10  Diseño de imágenes",
+    "section": "10.6 .dockerignore recomendado",
+    "text": "10.6 .dockerignore recomendado\n.git\n.venv\n__pycache__/\nnode_modules/\n*.log\n*.tmp\nReducir el contexto acelera build y evita filtrar artefactos sensibles.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#seguridad-desde-el-build",
+    "href": "chapters/07-diseno-de-imagenes.html#seguridad-desde-el-build",
+    "title": "10  Diseño de imágenes",
+    "section": "10.7 Seguridad desde el build",
+    "text": "10.7 Seguridad desde el build\n\nNo ejecutar como root cuando no sea necesario.\nEvitar incluir secretos en RUN o ENV permanentes.\nUsar imágenes base confiables y actualizadas.\nFijar tags/versiones en vez de depender de latest.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#validaciones-antes-de-publicar",
+    "href": "chapters/07-diseno-de-imagenes.html#validaciones-antes-de-publicar",
+    "title": "10  Diseño de imágenes",
+    "section": "10.8 Validaciones antes de publicar",
+    "text": "10.8 Validaciones antes de publicar\ndocker history mi-app:1.0\ndocker image inspect mi-app:1.0\ndocker run --rm mi-app:1.0 python --version\nRevisa tamaño, capas, usuario de ejecución y comportamiento básico.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#errores-comunes-de-diseño",
+    "href": "chapters/07-diseno-de-imagenes.html#errores-comunes-de-diseño",
+    "title": "10  Diseño de imágenes",
+    "section": "10.9 Errores comunes de diseño",
+    "text": "10.9 Errores comunes de diseño\n\nImagen monolítica con demasiadas herramientas.\nCOPY . . sin .dockerignore.\nDependencias sin versión fija.\nMúltiples procesos críticos dentro del mismo contenedor sin necesidad.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html",
+    "href": "chapters/08-operacion-en-produccion.html",
+    "title": "11  Operación en producción",
+    "section": "",
+    "text": "11.1 1) Principio base: contenedor efímero\nDocker simplifica despliegue, pero producción exige disciplina operativa.\nEsto sigue el patrón de contenedores atómicos descrito en Docker: Up & Running: reemplazar artefactos en lugar de mutarlos manualmente.\nEjemplo de persistencia:",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#principio-base-contenedor-efímero",
+    "href": "chapters/08-operacion-en-produccion.html#principio-base-contenedor-efímero",
+    "title": "11  Operación en producción",
+    "section": "",
+    "text": "El contenedor se puede reemplazar en cualquier momento.\nEl estado importante debe vivir fuera del contenedor.\n\n\n\ndocker run -d --name postgres \\\n  -v pgdata:/var/lib/postgresql/data \\\n  -e POSTGRES_PASSWORD=segura \\\n  postgres:16",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#red-y-exposición-de-puertos",
+    "href": "chapters/08-operacion-en-produccion.html#red-y-exposición-de-puertos",
+    "title": "11  Operación en producción",
+    "section": "11.2 2) Red y exposición de puertos",
+    "text": "11.2 2) Red y exposición de puertos\n\nCrear redes por servicio o dominio.\nExponer sólo los puertos necesarios.\nEvitar publicar puertos internos de bases de datos sin control.\n\ndocker network create app_net\ndocker run -d --name api --network app_net mi-api:1.0\ndocker run -d --name web --network app_net -p 80:80 nginx:latest",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#health-checks-y-reinicio",
+    "href": "chapters/08-operacion-en-produccion.html#health-checks-y-reinicio",
+    "title": "11  Operación en producción",
+    "section": "11.3 3) Health checks y reinicio",
+    "text": "11.3 3) Health checks y reinicio\ndocker run -d --name web \\\n  --restart unless-stopped \\\n  --health-cmd=\"curl -f http://localhost:8000/health || exit 1\" \\\n  --health-interval=30s \\\n  mi-app:1.0\n\nReinicio automático ante caídas.\nSeñal temprana de degradación vía health status.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#observabilidad-mínima",
+    "href": "chapters/08-operacion-en-produccion.html#observabilidad-mínima",
+    "title": "11  Operación en producción",
+    "section": "11.4 4) Observabilidad mínima",
+    "text": "11.4 4) Observabilidad mínima\nNecesitas visibilidad en:\n\nLogs.\nMétricas (CPU, memoria, errores, latencia).\nTrazabilidad (qué versión está corriendo).\n\nComandos base de diagnóstico:\ndocker ps\ndocker stats\ndocker logs -f web\ndocker inspect web",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#límites-de-recursos",
+    "href": "chapters/08-operacion-en-produccion.html#límites-de-recursos",
+    "title": "11  Operación en producción",
+    "section": "11.5 5) Límites de recursos",
+    "text": "11.5 5) Límites de recursos\nEvita que un contenedor monopolice el host:\ndocker run -d --name api \\\n  --memory=512m \\\n  --cpus=1.0 \\\n  mi-app:1.0",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#seguridad-operativa",
+    "href": "chapters/08-operacion-en-produccion.html#seguridad-operativa",
+    "title": "11  Operación en producción",
+    "section": "11.6 6) Seguridad operativa",
+    "text": "11.6 6) Seguridad operativa\n\nEjecutar como usuario no root.\nRestringir privilegios y capacidades cuando aplique.\nEscanear imágenes antes de desplegar.\nRotar secretos y credenciales.\nMantener imágenes base actualizadas.\n\nEn términos de aislamiento, recuerda que los contenedores comparten kernel con el host. Por eso, endurecer permisos, capacidades y usuario de ejecución es obligatorio en producción.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#backup-y-recuperación",
+    "href": "chapters/08-operacion-en-produccion.html#backup-y-recuperación",
+    "title": "11  Operación en producción",
+    "section": "11.7 7) Backup y recuperación",
+    "text": "11.7 7) Backup y recuperación\n\nDefinir estrategia de backup para datos persistentes.\nProbar restauración periódicamente.\nDocumentar rollback por versión de imagen.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#checklist-previo-a-producción",
+    "href": "chapters/08-operacion-en-produccion.html#checklist-previo-a-producción",
+    "title": "11  Operación en producción",
+    "section": "11.8 8) Checklist previo a producción",
+    "text": "11.8 8) Checklist previo a producción\n\nImagen versionada y trazable.\nPruebas automatizadas sobre la imagen.\nHealth checks activos.\nLímites de recursos configurados.\nDatos persistentes y backup definidos.\nMonitoreo y alertas operativos.\nProcedimiento de rollback validado.\n\nEstas prácticas convierten Docker en una plataforma confiable de entrega, no sólo en un comando de desarrollo.",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html",
+    "href": "chapters/05-Resumen.html",
+    "title": "12  Resumen",
+    "section": "",
+    "text": "12.1 Qué aporta Docker en una organización\nEste capítulo cierra la guía integrando los conceptos centrales del libro en un mapa operativo.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#qué-aporta-docker-en-una-organización",
+    "href": "chapters/05-Resumen.html#qué-aporta-docker-en-una-organización",
+    "title": "12  Resumen",
+    "section": "",
+    "text": "Estandariza empaquetado y despliegue.\nReduce fricción entre desarrollo y operaciones.\nPermite mover el mismo artefacto entre entornos.\nFavorece aplicaciones más inmutables y reproducibles.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#modelo-mental-recomendado",
+    "href": "chapters/05-Resumen.html#modelo-mental-recomendado",
+    "title": "12  Resumen",
+    "section": "12.2 Modelo mental recomendado",
+    "text": "12.2 Modelo mental recomendado\nDockerfile -&gt; Image -&gt; Container -&gt; Registry -&gt; Deploy\n\nDockerfile: receta.\nImage: artefacto inmutable.\nContainer: ejecución aislada de la imagen.\nRegistry: distribución/versionado.\nDeploy: promoción controlada por tags.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#ideas-técnicas-clave-del-book",
+    "href": "chapters/05-Resumen.html#ideas-técnicas-clave-del-book",
+    "title": "12  Resumen",
+    "section": "12.3 Ideas técnicas clave del book",
+    "text": "12.3 Ideas técnicas clave del book\n\nContenedor no es VM: comparte kernel del host.\nPersistencia fuera del contenedor (volúmenes/servicios externos).\n“Build once, deploy many”: evita diferencias entre ambientes.\nObservabilidad y seguridad son parte del diseño, no extras.\nRegistry como punto de handoff entre desarrollo, QA y operaciones.\nImagen por capas + tags/digests para trazabilidad y rollback confiable.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#flujo-práctico-completo-mini-laboratorio",
+    "href": "chapters/05-Resumen.html#flujo-práctico-completo-mini-laboratorio",
+    "title": "12  Resumen",
+    "section": "12.4 Flujo práctico completo (mini laboratorio)",
+    "text": "12.4 Flujo práctico completo (mini laboratorio)\n# 1) Build\ndocker build -t demo-app:1.0 .\n\n# 2) Run\ndocker run --name demo-app -d -p 8000:8000 demo-app:1.0\n\n# 3) Verify\ndocker ps\ndocker logs demo-app\ncurl http://localhost:8000\n\n# 4) Stop + cleanup\ndocker stop demo-app\ndocker rm demo-app",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#comandos-que-debes-dominar",
+    "href": "chapters/05-Resumen.html#comandos-que-debes-dominar",
+    "title": "12  Resumen",
+    "section": "12.5 Comandos que debes dominar",
+    "text": "12.5 Comandos que debes dominar\n\nImágenes: build, images, pull, tag, push, rmi.\nContenedores: run, ps, logs, exec, stop, rm, inspect.\nDatos/red: volume, network.\nMantenimiento: system df, prune.\nMulti-servicio: docker compose up/down.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#errores-comunes-a-evitar",
+    "href": "chapters/05-Resumen.html#errores-comunes-a-evitar",
+    "title": "12  Resumen",
+    "section": "12.6 Errores comunes a evitar",
+    "text": "12.6 Errores comunes a evitar\n\nUsar latest en producción.\nCorregir manualmente contenedores en caliente.\nGuardar datos críticos dentro del contenedor.\nDesplegar sin health checks ni monitoreo.\nNo tener estrategia de rollback.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#checklist-final",
+    "href": "chapters/05-Resumen.html#checklist-final",
+    "title": "12  Resumen",
+    "section": "12.7 Checklist final",
+    "text": "12.7 Checklist final\n\n¿Tu imagen está versionada y es trazable?\n¿La misma imagen se usa en QA y producción?\n¿El contenedor corre sin privilegios innecesarios?\n¿Los datos están fuera del contenedor?\n¿Tienes logs, métricas y alertas mínimas?\n¿Puedes volver a una versión anterior rápidamente?\n\nSi completas este checklist, tienes una base sólida para usar Docker con enfoque profesional.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#referencias",
+    "href": "chapters/05-Resumen.html#referencias",
+    "title": "12  Resumen",
+    "section": "12.10 Referencias",
+    "text": "12.10 Referencias\n\nDocker Docs. Get Started. https://docs.docker.com/get-started/\nDocker Docs. Dockerfile reference. https://docs.docker.com/reference/dockerfile/\nDocker Docs. CLI reference (docker run). https://docs.docker.com/reference/cli/docker/container/run/\nDocker Docs. Compose file reference. https://docs.docker.com/reference/compose-file/\nTurnbull, J. (2014). The Docker Book. James Turnbull.\nKarlsson, S., & Turnbull, J. (2023). Docker: Up & Running (3rd ed.). O’Reilly Media.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#nota",
+    "href": "chapters/05-Resumen.html#nota",
+    "title": "12  Resumen",
+    "section": "12.11 Nota",
+    "text": "12.11 Nota\nEste material fue construido con apoyo de Codex (asistente de IA) para estructuración, redacción técnica y refinamiento del contenido.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#por-qué-dockerizar-aplicaciones-legacy",
+    "href": "index.html#por-qué-dockerizar-aplicaciones-legacy",
+    "title": "Docker",
+    "section": "1.1 Por qué dockerizar aplicaciones legacy",
+    "text": "1.1 Por qué dockerizar aplicaciones legacy\nMigrar una aplicación tradicional a contenedores no es solo un cambio técnico; también mejora velocidad de entrega y operación:\n\nUniformidad entre desarrollo, pruebas y producción.\nEscalado horizontal más simple y rápido.\nDespliegues y rollback en menos tiempo.\nMejor uso de infraestructura existente.\nMenor acoplamiento entre componentes (web, backend, base de datos).\n\nEn aplicaciones legacy, Docker ayuda a pasar de un entorno monolítico y rígido a una arquitectura más modular, portable y mantenible.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#ruta-recomendada-para-migrar-un-sistema-legacy",
+    "href": "index.html#ruta-recomendada-para-migrar-un-sistema-legacy",
+    "title": "Docker",
+    "section": "1.5 Ruta recomendada para migrar un sistema legacy",
+    "text": "1.5 Ruta recomendada para migrar un sistema legacy\nBasado en el flujo del artículo, esta es una ruta pragmática de adopción:\n\nAislar componentes y dependencias (web, backend, base de datos).\nCrear Dockerfile por componente y validar ejecución básica.\nDefinir red entre servicios (preferir redes bridge personalizadas).\nGestionar persistencia con volúmenes (named volumes para datos críticos).\nExternalizar configuración con variables de entorno y .env.\nProbar funcionalidad, rendimiento y seguridad antes de despliegue.\nDesplegar con una estrategia de rollback clara.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#fundamentos-operativos-incorporados",
+    "href": "index.html#fundamentos-operativos-incorporados",
+    "title": "Docker",
+    "section": "1.6 Fundamentos operativos incorporados",
+    "text": "1.6 Fundamentos operativos incorporados\n\nRedes: mapear puertos para acceso externo (-p) y usar red compartida para comunicación interna entre contenedores.\nDatos persistentes: evitar pérdida de datos con volúmenes en servicios stateful como MySQL o MongoDB.\nConfiguración: separar configuración del código; evitar secretos hardcodeados en imágenes.\nSeguridad: usar imágenes confiables, escaneo de vulnerabilidades, principio de mínimo privilegio y mounts de solo lectura cuando aplique.\nTesting y validación: automatizar pruebas funcionales y observar métricas para detectar cuellos de botella.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#comandos-base-de-referencia",
+    "href": "index.html#comandos-base-de-referencia",
+    "title": "Docker",
+    "section": "1.8 Comandos base de referencia",
+    "text": "1.8 Comandos base de referencia\ndocker --version\ndocker build -t mi-app .\ndocker run -d -p 8080:80 --name mi-contenedor mi-app\ndocker network create mi-red\ndocker volume create mi-volumen\ndocker compose up -d",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#docker-github-integración-recomendada",
+    "href": "index.html#docker-github-integración-recomendada",
+    "title": "Docker",
+    "section": "1.7 Docker + GitHub: integración recomendada",
+    "text": "1.7 Docker + GitHub: integración recomendada\nDocker y GitHub se complementan muy bien:\n\nGitHub versiona y centraliza tu código.\nDocker empaqueta la aplicación con su entorno para que corra igual en cualquier máquina.\n\n\n1.7.1 Flujo típico\n\nSubes el proyecto a GitHub.\nIncluyes un Dockerfile en el repositorio.\nConfiguras GitHub Actions para:\n\nconstruir la imagen Docker,\nejecutar pruebas,\npublicar la imagen en Docker Hub o GitHub Container Registry,\ny, si aplica, desplegar en servidor.\n\n\n\n\n1.7.2 Estructura de repositorio ejemplo\nmi-proyecto/\n├── app.py\n├── requirements.txt\n├── Dockerfile\n└── .github/\n    └── workflows/\n        └── docker.yml\n\n\n1.7.3 Ventajas prácticas\n\nMisma ejecución en local, servidor y nube.\nMejor colaboración y portabilidad del proyecto.\nDespliegues automatizados y repetibles.\nMenos errores por dependencias o versiones.\n\n\n\n1.7.4 Casos de uso frecuentes\n\nSitios en Quarto o R Markdown.\nAPIs en FastAPI.\nAplicaciones Shiny.\nServicios compuestos con docker compose.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Inicio</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html",
+    "href": "chapters/11-docker-github-actions.html",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "",
+    "text": "6.1 Flujo recomendado\nGitHub y Docker cubren necesidades complementarias:\nJuntos forman un flujo profesional para construir, probar y desplegar.\nEste patrón coincide con el enfoque del libro: usar el registry como mecanismo de distribución y trazabilidad entre build y operación.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#flujo-recomendado",
+    "href": "chapters/11-docker-github-actions.html#flujo-recomendado",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "",
+    "text": "Desarrollas localmente.\nHaces git push al repositorio.\nGitHub Actions ejecuta pipeline.\nSe construye y prueba la imagen Docker.\nSe publica en Docker Hub o GitHub Container Registry (GHCR).\nEl entorno de despliegue descarga la nueva imagen y la ejecuta.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#estructura-típica-del-repositorio",
+    "href": "chapters/11-docker-github-actions.html#estructura-típica-del-repositorio",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.2 Estructura típica del repositorio",
+    "text": "6.2 Estructura típica del repositorio\nmi-proyecto/\n├── app.py\n├── requirements.txt\n├── Dockerfile\n├── docker-compose.yml\n└── .github/\n    └── workflows/\n        └── docker.yml",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#ejemplo-mínimo-de-aplicación-y-dockerfile",
+    "href": "chapters/11-docker-github-actions.html#ejemplo-mínimo-de-aplicación-y-dockerfile",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.3 Ejemplo mínimo de aplicación y Dockerfile",
+    "text": "6.3 Ejemplo mínimo de aplicación y Dockerfile\napp.py:\nfrom flask import Flask\n\napp = Flask(__name__)\n\n@app.get(\"/health\")\ndef health():\n    return {\"status\": \"ok\"}, 200\n\nif __name__ == \"__main__\":\n    app.run(host=\"0.0.0.0\", port=8080)\nrequirements.txt:\nflask==3.1.0\nDockerfile:\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nEXPOSE 8080\nCMD [\"python\", \"app.py\"]\nPrueba local antes del push:\ndocker build -t mi-app:local .\ndocker run -d --rm -p 8080:8080 --name mi-app-local mi-app:local\ncurl -i http://localhost:8080/health\ndocker logs mi-app-local",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#ejemplo-de-workflow-.githubworkflowsdocker.yml",
+    "href": "chapters/11-docker-github-actions.html#ejemplo-de-workflow-.githubworkflowsdocker.yml",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.4 Ejemplo de workflow (.github/workflows/docker.yml)",
+    "text": "6.4 Ejemplo de workflow (.github/workflows/docker.yml)\nname: docker-ci\n\non:\n  push:\n    branches: [\"main\"]\n  pull_request:\n\njobs:\n  build-test-push:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: read\n      packages: write\n\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n\n      - name: Set up Docker Buildx\n        uses: docker/setup-buildx-action@v3\n\n      - name: Log in to GHCR\n        uses: docker/login-action@v3\n        with:\n          registry: ghcr.io\n          username: ${{ github.actor }}\n          password: ${{ secrets.GITHUB_TOKEN }}\n\n      - name: Build image\n        run: docker build -t ghcr.io/${{ github.repository }}:${{ github.sha }} .\n\n      - name: Smoke test\n        run: |\n          docker run -d --name app-test -p 8080:8080 ghcr.io/${{ github.repository }}:${{ github.sha }}\n          sleep 5\n          curl -f http://localhost:8080/health\n          docker logs app-test\n          docker rm -f app-test\n\n      - name: Push image (main only)\n        if: github.ref == 'refs/heads/main'\n        run: docker push ghcr.io/${{ github.repository }}:${{ github.sha }}",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#interacciones-docker-dentro-del-pipeline",
+    "href": "chapters/11-docker-github-actions.html#interacciones-docker-dentro-del-pipeline",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.5 Interacciones Docker dentro del pipeline",
+    "text": "6.5 Interacciones Docker dentro del pipeline\nComandos clave que ejecuta CI:\ndocker build -t ghcr.io/org/proyecto:${GITHUB_SHA} .\ndocker run -d --name app-test ghcr.io/org/proyecto:${GITHUB_SHA}\ndocker logs app-test\ndocker push ghcr.io/org/proyecto:${GITHUB_SHA}\nTambién puedes publicar una etiqueta estable:\ndocker tag ghcr.io/org/proyecto:${GITHUB_SHA} ghcr.io/org/proyecto:stable\ndocker push ghcr.io/org/proyecto:stable\nPara evitar ambigüedad de tags mutables, puedes desplegar por digest:\ndocker pull ghcr.io/org/proyecto@sha256:&lt;digest&gt;\ndocker run -d --name mi-app -p 80:8080 ghcr.io/org/proyecto@sha256:&lt;digest&gt;",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#ventajas-prácticas",
+    "href": "chapters/11-docker-github-actions.html#ventajas-prácticas",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.6 Ventajas prácticas",
+    "text": "6.6 Ventajas prácticas\n\nmismo comportamiento en local, CI y producción;\nmenor fricción por diferencias de dependencias;\ndespliegues reproducibles por tag o commit SHA;\ntrazabilidad clara entre código e imagen publicada.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#casos-de-uso",
+    "href": "chapters/11-docker-github-actions.html#casos-de-uso",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.7 Casos de uso",
+    "text": "6.7 Casos de uso\n\nsitios Quarto o R Markdown;\nAPIs en FastAPI;\napps Shiny;\nstacks multi-servicio con docker compose.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#recomendaciones",
+    "href": "chapters/11-docker-github-actions.html#recomendaciones",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.8 Recomendaciones",
+    "text": "6.8 Recomendaciones\n\nno publicar latest sin control de versiones;\nusar escaneo de vulnerabilidades en CI;\nmanejar secretos con GitHub Secrets, nunca en texto plano;\ndefinir una estrategia de rollback basada en tags inmutables.",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#despliegue-y-rollback-con-imágenes-publicadas",
+    "href": "chapters/11-docker-github-actions.html#despliegue-y-rollback-con-imágenes-publicadas",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.9 Despliegue y rollback con imágenes publicadas",
+    "text": "6.9 Despliegue y rollback con imágenes publicadas\nEn el servidor:\ndocker pull ghcr.io/org/proyecto:stable\ndocker rm -f mi-app || true\ndocker run -d --name mi-app -p 80:8080 ghcr.io/org/proyecto:stable\ndocker ps\nRollback a una versión previa:\ndocker pull ghcr.io/org/proyecto:v1.4.2\ndocker rm -f mi-app\ndocker run -d --name mi-app -p 80:8080 ghcr.io/org/proyecto:v1.4.2",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/11-docker-github-actions.html#ejemplo-rápido-con-docker-compose",
+    "href": "chapters/11-docker-github-actions.html#ejemplo-rápido-con-docker-compose",
+    "title": "6  Docker + GitHub + GitHub Actions",
+    "section": "6.10 Ejemplo rápido con docker compose",
+    "text": "6.10 Ejemplo rápido con docker compose\nservices:\n  app:\n    image: ghcr.io/org/proyecto:stable\n    ports:\n      - \"80:8080\"\n    restart: unless-stopped\ndocker compose pull\ndocker compose up -d\ndocker compose logs -f app",
+    "crumbs": [
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Docker + GitHub + GitHub Actions</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#enfoque-del-libro-docker-up-running",
+    "href": "chapters/01-introduccion-docker.html#enfoque-del-libro-docker-up-running",
+    "title": "2  Introducción a Docker",
+    "section": "2.3 Enfoque del libro Docker: Up & Running",
+    "text": "2.3 Enfoque del libro Docker: Up & Running\nTomando como referencia el libro, Docker no debe verse solo como “virtualización ligera”, sino como una capa de estandarización del ciclo de entrega:\n\nempaquetas una vez en una imagen;\ndistribuyes por registry;\ndespliegas el mismo artefacto en cualquier entorno compatible.\n\nLa ganancia principal no es únicamente técnica: también reduce fricción entre equipos al compartir un artefacto común y verificable.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#qué-no-es-docker",
+    "href": "chapters/01-introduccion-docker.html#qué-no-es-docker",
+    "title": "2  Introducción a Docker",
+    "section": "2.5 Qué no es Docker",
+    "text": "2.5 Qué no es Docker\nDocker no reemplaza automáticamente:\n\nuna estrategia de observabilidad;\nuna política de seguridad;\nuna plataforma completa de orquestación por sí sola;\nbuenas prácticas de ingeniería de software.\n\nSu valor aparece cuando se integra con CI/CD, pruebas, escaneo de imágenes y operación disciplinada.",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#principio-de-contenedor-atómico",
+    "href": "chapters/01-introduccion-docker.html#principio-de-contenedor-atómico",
+    "title": "2  Introducción a Docker",
+    "section": "2.8 Principio de contenedor atómico",
+    "text": "2.8 Principio de contenedor atómico\nUn principio central del libro: tratar el contenedor como unidad reemplazable.\n\nNo se “arregla” en caliente.\nSe reconstruye y redepliega.\nEl estado crítico va fuera del contenedor.\n\nEjemplo de reemplazo limpio:\ndocker rm -f api\ndocker run -d --name api -p 8000:8000 mi-org/mi-app:1.2.3",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/01-introduccion-docker.html#laboratorio-guiado-primera-imagen-propia",
+    "href": "chapters/01-introduccion-docker.html#laboratorio-guiado-primera-imagen-propia",
+    "title": "2  Introducción a Docker",
+    "section": "2.13 Laboratorio guiado: primera imagen propia",
+    "text": "2.13 Laboratorio guiado: primera imagen propia\nCrea un archivo Dockerfile mínimo:\nFROM alpine:3.20\nRUN apk add --no-cache curl\nCMD [\"sh\", \"-c\", \"echo 'Hola desde Docker' && sleep 300\"]\nInteracciones Docker paso a paso:\n# construir imagen\ndocker build -t intro-demo:1.0 .\n\n# crear contenedor\ndocker run -d --name intro-demo intro-demo:1.0\n\n# verificar estado\ndocker ps\ndocker logs intro-demo\n\n# ejecutar comando dentro del contenedor\ndocker exec -it intro-demo sh -c \"cat /etc/alpine-release\"\n\n# inspeccionar metadatos\ndocker inspect intro-demo --format '{{.Config.Image}} -&gt; {{.State.Status}}'\n\n# limpiar\ndocker rm -f intro-demo",
+    "crumbs": [
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Introducción a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#mapa-conceptual-según-docker-up-running",
+    "href": "chapters/02-comandos-principales.html#mapa-conceptual-según-docker-up-running",
+    "title": "3  Comandos principales",
+    "section": "",
+    "text": "Build: docker build, docker tag, docker image ls.\nDistribución: docker push, docker pull.\nEjecución: docker run, docker ps, docker logs, docker exec.\nOperación: docker inspect, docker stats, docker events.\nLimpieza: docker rm, docker rmi, docker system prune.",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/02-comandos-principales.html#práctica-integral-15-minutos",
+    "href": "chapters/02-comandos-principales.html#práctica-integral-15-minutos",
+    "title": "3  Comandos principales",
+    "section": "3.11 10) Práctica integral (15 minutos)",
+    "text": "3.11 10) Práctica integral (15 minutos)\nObjetivo: practicar build, run, logs, exec, network y cleanup en una sola sesión.\n# 1) preparar red y volumen\ndocker network create lab_net\ndocker volume create lab_data\n\n# 2) levantar una base de datos\ndocker run -d --name lab_db \\\n  --network lab_net \\\n  -e POSTGRES_PASSWORD=labpass \\\n  -v lab_data:/var/lib/postgresql/data \\\n  postgres:16\n\n# 3) levantar un servicio web para pruebas\ndocker run -d --name lab_web \\\n  --network lab_net \\\n  -p 8080:80 \\\n  nginx:latest\n\n# 4) verificar\ndocker ps\ndocker logs lab_db | head -n 20\ndocker exec -it lab_db psql -U postgres -c \"SELECT version();\"\ndocker network inspect lab_net --format '{{len .Containers}} contenedores'\n\n# 5) limpieza final\ndocker rm -f lab_web lab_db\ndocker network rm lab_net\ndocker volume rm lab_data",
+    "crumbs": [
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Comandos principales</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html",
+    "href": "chapters/09-migracion-legacy.html",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "",
+    "text": "4.1 Por qué migrar\nMigrar una aplicación legacy a contenedores no es “rehacer todo”, sino separar responsabilidades, reducir riesgo operativo y mejorar la velocidad de entrega.\nEn sistemas tradicionales, es común encontrar:\nDocker ayuda a estandarizar runtime y dependencias para que la aplicación se comporte igual en distintos entornos.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#por-qué-migrar",
+    "href": "chapters/09-migracion-legacy.html#por-qué-migrar",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "",
+    "text": "componentes acoplados en un solo servidor;\ndespliegues manuales con alto riesgo de error;\ndiferencias entre ambientes de desarrollo, QA y producción;\ndificultad para escalar solo la parte que necesita más capacidad.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#ruta-recomendada-de-migración",
+    "href": "chapters/09-migracion-legacy.html#ruta-recomendada-de-migración",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.2 Ruta recomendada de migración",
+    "text": "4.2 Ruta recomendada de migración\nUna ruta práctica para proyectos reales:\n\nAislar componentes y dependencias.\nCrear imagen por componente.\nConectar servicios por red interna.\nAsegurar persistencia de datos.\nExternalizar configuración.\nProbar funcionalidad, rendimiento y seguridad.\nDesplegar con estrategia de rollback.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-1-aislar-componentes",
+    "href": "chapters/09-migracion-legacy.html#paso-1-aislar-componentes",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.3 Paso 1: Aislar componentes",
+    "text": "4.3 Paso 1: Aislar componentes\nSeparar web, backend y base de datos permite evolucionar cada parte por separado.\nEjemplo de componentes típicos:\n\nweb: Nginx o Apache.\napp: API en Python/R/Node/PHP.\ndb: MySQL, PostgreSQL o MongoDB.\n\nEste paso obliga a identificar dependencias ocultas (módulos, rutas, variables de entorno, archivos de configuración).\nDesde la perspectiva del libro, este paso reduce “fricción de comunicación” entre equipos: el artefacto resultante describe su runtime de forma explícita y portable.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-2-crear-imágenes-por-componente",
+    "href": "chapters/09-migracion-legacy.html#paso-2-crear-imágenes-por-componente",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.4 Paso 2: Crear imágenes por componente",
+    "text": "4.4 Paso 2: Crear imágenes por componente\nCada servicio debe tener su propio Dockerfile.\nEjemplo mínimo para una API Python:\nFROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nCMD [\"python\", \"app.py\"]\nConstrucción y ejecución inicial:\ndocker build -t mi-api .\ndocker run -d -p 5000:5000 --name mi-api mi-api\nVerificación rápida de que el contenedor está activo:\ndocker ps\ndocker logs mi-api\ndocker exec -it mi-api sh",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-3-conectar-servicios-por-red",
+    "href": "chapters/09-migracion-legacy.html#paso-3-conectar-servicios-por-red",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.5 Paso 3: Conectar servicios por red",
+    "text": "4.5 Paso 3: Conectar servicios por red\nEvita --link y usa una red bridge personalizada:\ndocker network create crm-network\ndocker run -d --network crm-network --name db mysql:8.0\ndocker run -d --network crm-network --name app mi-api\nDentro de la red, app puede conectarse a la base por hostname db.\nPrueba de conectividad desde la app:\ndocker exec -it app sh\n# dentro del contenedor\nping -c 2 db",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-4-persistir-datos-correctamente",
+    "href": "chapters/09-migracion-legacy.html#paso-4-persistir-datos-correctamente",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.6 Paso 4: Persistir datos correctamente",
+    "text": "4.6 Paso 4: Persistir datos correctamente\nLos contenedores son efímeros; los datos no deben serlo.\ndocker volume create mysql-data\ndocker run -d --name db \\\n  --network crm-network \\\n  -e MYSQL_ROOT_PASSWORD=secret \\\n  -v mysql-data:/var/lib/mysql \\\n  mysql:8.0\nPara migraciones de bases existentes, planifica export/import y validación de integridad.\nEjemplo de respaldo y restauración con MySQL:\n# respaldo desde contenedor origen\ndocker exec -i mysql-old mysqldump -uroot -psecret legacy_db &gt; backup.sql\n\n# restauración en contenedor nuevo\ncat backup.sql | docker exec -i db mysql -uroot -psecret legacy_db",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-5-configuración-desacoplada",
+    "href": "chapters/09-migracion-legacy.html#paso-5-configuración-desacoplada",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.7 Paso 5: Configuración desacoplada",
+    "text": "4.7 Paso 5: Configuración desacoplada\nNo hardcodees secretos en la imagen. Usa variables y archivos .env.\ndocker run --env-file .env mi-api\nCon docker compose, define variables por servicio y usa sustitución por entorno.\nIdea central de Docker: Up & Running: la imagen debe ser genérica y la configuración debe aplicarse al momento de despliegue.\nEjemplo de .env:\nDB_HOST=db\nDB_PORT=3306\nDB_NAME=legacy_db\nDB_USER=app_user\nDB_PASSWORD=change-me\nEjemplo docker-compose.yml (app + db):\nservices:\n  db:\n    image: mysql:8.0\n    environment:\n      MYSQL_ROOT_PASSWORD: secret\n      MYSQL_DATABASE: legacy_db\n    volumes:\n      - mysql-data:/var/lib/mysql\n    networks: [crm-net]\n\n  app:\n    build: .\n    env_file: .env\n    ports:\n      - \"5000:5000\"\n    depends_on:\n      - db\n    networks: [crm-net]\n\nnetworks:\n  crm-net:\n    driver: bridge\n\nvolumes:\n  mysql-data:\nLevantamiento del stack:\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f app",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-6-testing-y-validación",
+    "href": "chapters/09-migracion-legacy.html#paso-6-testing-y-validación",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.8 Paso 6: Testing y validación",
+    "text": "4.8 Paso 6: Testing y validación\nAntes de mover tráfico real:\n\nvalida paridad funcional con el sistema previo;\nejecuta pruebas de carga y estabilidad;\nrevisa logs y métricas;\nejecuta escaneo de vulnerabilidades de imágenes.\n\nComandos útiles en esta etapa:\ndocker stats\ndocker inspect app\ndocker image ls\ndocker image history mi-api\nSmoke test del endpoint:\ncurl -i http://localhost:5000/health\ncurl -i http://localhost:5000/",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#paso-7-despliegue-y-rollback",
+    "href": "chapters/09-migracion-legacy.html#paso-7-despliegue-y-rollback",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.9 Paso 7: Despliegue y rollback",
+    "text": "4.9 Paso 7: Despliegue y rollback\nEl despliegue debe ser repetible y reversible:\n\nversiona imágenes por tag (v1.2.0, sha);\npublica en un registro confiable;\nconserva el último release estable para rollback inmediato.\n\nEjemplo simple con tags:\ndocker build -t ghcr.io/org/legacy-api:v1.0.0 .\ndocker build -t ghcr.io/org/legacy-api:v1.1.0 .\ndocker push ghcr.io/org/legacy-api:v1.0.0\ndocker push ghcr.io/org/legacy-api:v1.1.0\nRollback:\ndocker rm -f app\ndocker run -d --name app -p 5000:5000 ghcr.io/org/legacy-api:v1.0.0",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#ejemplo-de-interacción-completa-cli",
+    "href": "chapters/09-migracion-legacy.html#ejemplo-de-interacción-completa-cli",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.10 Ejemplo de interacción completa (CLI)",
+    "text": "4.10 Ejemplo de interacción completa (CLI)\n# 1) crear red y volumen\ndocker network create crm-network\ndocker volume create mysql-data\n\n# 2) levantar base de datos\ndocker run -d --name db \\\n  --network crm-network \\\n  -e MYSQL_ROOT_PASSWORD=secret \\\n  -e MYSQL_DATABASE=legacy_db \\\n  -v mysql-data:/var/lib/mysql \\\n  mysql:8.0\n\n# 3) construir y levantar API\ndocker build -t legacy-api .\ndocker run -d --name app \\\n  --network crm-network \\\n  -p 5000:5000 \\\n  -e DB_HOST=db \\\n  -e DB_PORT=3306 \\\n  legacy-api\n\n# 4) comprobar estado\ndocker ps\ndocker logs app\ncurl -i http://localhost:5000/health",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/09-migracion-legacy.html#recomendaciones-finales",
+    "href": "chapters/09-migracion-legacy.html#recomendaciones-finales",
+    "title": "4  Migración de aplicaciones legacy a Docker",
+    "section": "4.11 Recomendaciones finales",
+    "text": "4.11 Recomendaciones finales\n\nEmpieza por un servicio no crítico y aprende el flujo.\nDocumenta puertos, volúmenes, variables y healthchecks.\nEvita “big bang migration”; migra por incrementos.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Migración de aplicaciones legacy a Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html",
+    "href": "chapters/10-fundamentos-operativos.html",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "",
+    "text": "5.1 Base técnica del aislamiento\nOperar contenedores en producción requiere controlar cuatro frentes: red, datos, configuración y seguridad.\nTomando como referencia Docker: Up & Running, Docker se apoya en primitivas del kernel Linux:\nEsto explica por qué los contenedores son ligeros frente a VMs y también por qué requieren controles de seguridad a nivel host.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#base-técnica-del-aislamiento",
+    "href": "chapters/10-fundamentos-operativos.html#base-técnica-del-aislamiento",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "",
+    "text": "namespaces: aíslan procesos, red, puntos de montaje y más.\ncgroups: controlan consumo de CPU y memoria.\niptables y bridges virtuales: habilitan red entre contenedores y exposición de puertos.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#redes",
+    "href": "chapters/10-fundamentos-operativos.html#redes",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.2 Redes",
+    "text": "5.2 Redes\n\n5.2.1 Publicación de puertos\nPara exponer un servicio del contenedor al host:\ndocker run -d -p 8080:80 --name web nginx\nAquí el puerto 8080 del host apunta al 80 del contenedor.\nComprobación:\ncurl -I http://localhost:8080\ndocker port web\n\n\n5.2.2 Comunicación entre contenedores\nCrea una red dedicada para resolver nombres por DNS interno:\ndocker network create app-net\ndocker run -d --network app-net --name database postgres:16\ndocker run -d --network app-net --name api mi-api\nLa API se conecta al host database sin direcciones IP fijas.\nInspección de red:\ndocker network ls\ndocker network inspect app-net",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#ejemplo-con-docker-compose-red-interna-puertos",
+    "href": "chapters/10-fundamentos-operativos.html#ejemplo-con-docker-compose-red-interna-puertos",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.3 Ejemplo con docker compose (red interna + puertos)",
+    "text": "5.3 Ejemplo con docker compose (red interna + puertos)\nservices:\n  api:\n    build: .\n    ports:\n      - \"8080:8080\"\n    networks: [app-net]\n\n  postgres:\n    image: postgres:16\n    environment:\n      POSTGRES_PASSWORD: secret\n      POSTGRES_DB: appdb\n    networks: [app-net]\n\nnetworks:\n  app-net:\n    driver: bridge\ndocker compose up -d\ndocker compose ps",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#datos-persistentes",
+    "href": "chapters/10-fundamentos-operativos.html#datos-persistentes",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.4 Datos persistentes",
+    "text": "5.4 Datos persistentes\n\n5.4.1 Named volumes\nPara servicios stateful, usa volúmenes nombrados:\ndocker volume create pg-data\ndocker run -d --name database \\\n  --network app-net \\\n  -v pg-data:/var/lib/postgresql/data \\\n  postgres:16\nVentajas:\n\nsobreviven al ciclo de vida del contenedor;\nsimplifican respaldo y restauración;\nreducen errores en rutas del host.\n\nInteracciones recomendadas:\ndocker volume ls\ndocker volume inspect pg-data\ndocker exec -it database psql -U postgres -c '\\l'\n\n\n5.4.2 Bind mounts\nÚtiles para desarrollo o configuración local:\ndocker run -d -v ./config:/app/config mi-api\nPara respaldar datos desde un volumen:\ndocker run --rm \\\n  -v pg-data:/data \\\n  -v \"$(pwd)\":/backup \\\n  alpine tar czf /backup/pg-data-backup.tgz -C /data .\nPara restaurar:\ndocker run --rm \\\n  -v pg-data:/data \\\n  -v \"$(pwd)\":/backup \\\n  alpine sh -c \"cd /data && tar xzf /backup/pg-data-backup.tgz\"",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#configuración",
+    "href": "chapters/10-fundamentos-operativos.html#configuración",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.5 Configuración",
+    "text": "5.5 Configuración\nSeparar configuración del código mejora trazabilidad y despliegue entre ambientes.\n\n5.5.1 Variables por ejecución\ndocker run -e DB_HOST=database -e DB_PORT=5432 mi-api\n\n\n5.5.2 Archivo .env\nDB_HOST=database\nDB_PORT=5432\nAPP_ENV=production\nLuego:\ndocker run --env-file .env mi-api\nCon docker compose se vuelve más mantenible para varios servicios.\nEjemplo de servicio con env_file:\nservices:\n  api:\n    image: mi-api:latest\n    env_file:\n      - .env\n    environment:\n      APP_NAME: docker-book",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#seguridad",
+    "href": "chapters/10-fundamentos-operativos.html#seguridad",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.6 Seguridad",
+    "text": "5.6 Seguridad\n\n5.6.1 Buenas prácticas mínimas\n\nusar imágenes oficiales o de origen confiable;\nescanear imágenes por CVEs;\nevitar ejecutar como root;\nremover capacidades innecesarias;\nusar montajes de solo lectura cuando aplique.\n\nEjemplo de capacidad mínima:\ndocker run --cap-drop=all --cap-add=net_bind_service mi-api\nEjemplo de volumen de solo lectura:\ndocker run -v ./secure-data:/data:ro mi-api\nEjemplo de Dockerfile para usuario no root:\nFROM python:3.11-slim\nWORKDIR /app\nCOPY . .\nRUN useradd -m appuser && chown -R appuser:appuser /app\nUSER appuser\nCMD [\"python\", \"app.py\"]\nInspección básica de seguridad:\ndocker inspect mi-api | rg -n \"User|ReadonlyRootfs|CapDrop|CapAdd\"\ndocker image ls",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#observabilidad-y-operación-diaria",
+    "href": "chapters/10-fundamentos-operativos.html#observabilidad-y-operación-diaria",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.7 Observabilidad y operación diaria",
+    "text": "5.7 Observabilidad y operación diaria\nIncluye desde el inicio:\n\nlogs estructurados por servicio;\nmétricas de CPU, memoria, red y latencia;\nalertas básicas de disponibilidad y error rate.\n\nLa operación efectiva de Docker no termina en docker run; empieza con estándares repetibles de monitoreo y seguridad.",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/10-fundamentos-operativos.html#troubleshooting-rápido-con-docker-cli",
+    "href": "chapters/10-fundamentos-operativos.html#troubleshooting-rápido-con-docker-cli",
+    "title": "5  Fundamentos operativos en Docker",
+    "section": "5.8 Troubleshooting rápido con Docker CLI",
+    "text": "5.8 Troubleshooting rápido con Docker CLI\n# estado general\ndocker ps -a\n\n# logs en tiempo real\ndocker logs -f api\n\n# entrar al contenedor\ndocker exec -it api sh\n\n# consumo de recursos\ndocker stats\n\n# eventos de Docker daemon\ndocker events --since 10m",
+    "crumbs": [
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Fundamentos operativos en Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#ejemplo-con-docker-compose",
+    "href": "chapters/03-ejemplo-shiny-r.html#ejemplo-con-docker-compose",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.9 Ejemplo con docker compose",
+    "text": "7.9 Ejemplo con docker compose\nArchivo docker-compose.yml para desarrollo:\nservices:\n  shiny:\n    build: .\n    ports:\n      - \"3838:3838\"\n    restart: unless-stopped\nInteracciones:\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f shiny\ndocker compose down",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/03-ejemplo-shiny-r.html#inspección-de-imagen-y-contenedor",
+    "href": "chapters/03-ejemplo-shiny-r.html#inspección-de-imagen-y-contenedor",
+    "title": "7  Ejemplo: App Shiny",
+    "section": "7.10 Inspección de imagen y contenedor",
+    "text": "7.10 Inspección de imagen y contenedor\ndocker image ls | grep shiny-docker\ndocker history shiny-docker:1.0\ndocker inspect $(docker ps -q --filter \"ancestor=shiny-docker:1.0\") \\\n  --format '{{.Name}} {{.State.Status}} {{.HostConfig.PortBindings}}'",
+    "crumbs": [
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Ejemplo: App Shiny</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#ejemplo-con-hot-reload-para-desarrollo",
+    "href": "chapters/04-ejemplo-python310.html#ejemplo-con-hot-reload-para-desarrollo",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.10 Ejemplo con hot-reload para desarrollo",
+    "text": "8.10 Ejemplo con hot-reload para desarrollo\nPara desarrollo, puedes montar el código con bind mount:\ndocker run --rm -it \\\n  -p 8000:8000 \\\n  -v \"$(pwd)/app.py:/app/app.py\" \\\n  python310-docker:1.0",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#ejemplo-docker-compose-app-healthcheck",
+    "href": "chapters/04-ejemplo-python310.html#ejemplo-docker-compose-app-healthcheck",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.11 Ejemplo docker compose (app + healthcheck)",
+    "text": "8.11 Ejemplo docker compose (app + healthcheck)\nservices:\n  api:\n    build: .\n    ports:\n      - \"8000:8000\"\n    healthcheck:\n      test: [\"CMD\", \"python\", \"-c\", \"import urllib.request; urllib.request.urlopen('http://localhost:8000/')\"]\n      interval: 30s\n      timeout: 5s\n      retries: 3\nComandos:\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f api\ndocker compose down",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/04-ejemplo-python310.html#debug-rápido-de-runtime",
+    "href": "chapters/04-ejemplo-python310.html#debug-rápido-de-runtime",
+    "title": "8  Ejemplo: App Python",
+    "section": "8.12 Debug rápido de runtime",
+    "text": "8.12 Debug rápido de runtime\ndocker exec -it &lt;container_id&gt; python --version\ndocker exec -it &lt;container_id&gt; pip list\ndocker inspect &lt;container_id&gt; --format '{{.Config.Image}} {{.State.Health.Status}}'",
+    "crumbs": [
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Ejemplo: App Python</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#registry-como-contrato-entre-equipos",
+    "href": "chapters/06-flujo-de-trabajo.html#registry-como-contrato-entre-equipos",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.3 2.1) Registry como contrato entre equipos",
+    "text": "9.3 2.1) Registry como contrato entre equipos\n\nDesarrollo publica imagen versionada.\nOperaciones despliega por tag/digest.\nQA valida exactamente el mismo artefacto.\n\nComandos clave:\ndocker build -t ghcr.io/org/mi-app:1.5.0 .\ndocker push ghcr.io/org/mi-app:1.5.0\ndocker pull ghcr.io/org/mi-app:1.5.0",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#ejemplo-de-promoción-entre-ambientes",
+    "href": "chapters/06-flujo-de-trabajo.html#ejemplo-de-promoción-entre-ambientes",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.10 9) Ejemplo de promoción entre ambientes",
+    "text": "9.10 9) Ejemplo de promoción entre ambientes\n# build para desarrollo\ndocker build -t ghcr.io/org/mi-app:dev-2026-03-06 .\n\n# pruebas locales\ndocker run --rm -d --name app-dev -p 8000:8000 ghcr.io/org/mi-app:dev-2026-03-06\ncurl -f http://localhost:8000/health\ndocker rm -f app-dev\n\n# promoción a release\ndocker tag ghcr.io/org/mi-app:dev-2026-03-06 ghcr.io/org/mi-app:1.5.0\ndocker push ghcr.io/org/mi-app:1.5.0",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/06-flujo-de-trabajo.html#verificación-post-deploy-y-rollback",
+    "href": "chapters/06-flujo-de-trabajo.html#verificación-post-deploy-y-rollback",
+    "title": "9  Flujo de trabajo Docker",
+    "section": "9.11 10) Verificación post-deploy y rollback",
+    "text": "9.11 10) Verificación post-deploy y rollback\n# verificar versión activa\ndocker ps\ndocker inspect mi-app --format '{{.Config.Image}}'\n\n# rollback rápido si falla\ndocker rm -f mi-app\ndocker run -d --name mi-app -p 8000:8000 ghcr.io/org/mi-app:1.4.9",
+    "crumbs": [
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Flujo de trabajo Docker</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#tagging-y-trazabilidad-de-imágenes",
+    "href": "chapters/07-diseno-de-imagenes.html#tagging-y-trazabilidad-de-imágenes",
+    "title": "10  Diseño de imágenes",
+    "section": "10.5 Tagging y trazabilidad de imágenes",
+    "text": "10.5 Tagging y trazabilidad de imágenes\nUsa tags explícitos para release y evita depender de latest en producción.\ndocker tag mi-app:build-abc123 mi-org/mi-app:1.6.0\ndocker tag mi-app:build-abc123 mi-org/mi-app:sha-abc123\ndocker push mi-org/mi-app:1.6.0\ndocker push mi-org/mi-app:sha-abc123\nOpcionalmente, valida digest para despliegues inmutables:\ndocker inspect --format='{{index .RepoDigests 0}}' mi-org/mi-app:1.6.0",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#ejemplo-adicional-comparar-imagen-simple-vs-multi-stage",
+    "href": "chapters/07-diseno-de-imagenes.html#ejemplo-adicional-comparar-imagen-simple-vs-multi-stage",
+    "title": "10  Diseño de imágenes",
+    "section": "10.10 Ejemplo adicional: comparar imagen simple vs multi-stage",
+    "text": "10.10 Ejemplo adicional: comparar imagen simple vs multi-stage\nDockerfile.simple:\nFROM python:3.10-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY app.py .\nCMD [\"python\", \"app.py\"]\nDockerfile.multistage:\nFROM python:3.10-slim AS builder\nWORKDIR /tmp/build\nCOPY requirements.txt .\nRUN pip install --prefix=/install --no-cache-dir -r requirements.txt\n\nFROM python:3.10-slim\nWORKDIR /app\nCOPY --from=builder /install /usr/local\nCOPY app.py .\nRUN useradd -r -u 10001 appuser\nUSER appuser\nCMD [\"python\", \"app.py\"]\nInteracciones para comparar:\ndocker build -f Dockerfile.simple -t app-simple:1.0 .\ndocker build -f Dockerfile.multistage -t app-multi:1.0 .\ndocker image ls | grep 'app-simple\\|app-multi'\ndocker history app-simple:1.0\ndocker history app-multi:1.0",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/07-diseno-de-imagenes.html#checklist-de-publicación-de-imagen",
+    "href": "chapters/07-diseno-de-imagenes.html#checklist-de-publicación-de-imagen",
+    "title": "10  Diseño de imágenes",
+    "section": "10.11 Checklist de publicación de imagen",
+    "text": "10.11 Checklist de publicación de imagen\n\ndocker run --rm &lt;imagen&gt; &lt;comando-smoke-test&gt;\ndocker inspect &lt;imagen&gt; para usuario y metadata.\ndocker history &lt;imagen&gt; para revisar capas innecesarias.\nescaneo de seguridad en CI antes de docker push.",
+    "crumbs": [
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Diseño de imágenes</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#ejemplo-docker-compose-para-producción-base",
+    "href": "chapters/08-operacion-en-produccion.html#ejemplo-docker-compose-para-producción-base",
+    "title": "11  Operación en producción",
+    "section": "11.9 9) Ejemplo docker compose para producción base",
+    "text": "11.9 9) Ejemplo docker compose para producción base\nservices:\n  api:\n    image: ghcr.io/org/mi-app:1.5.0\n    restart: unless-stopped\n    ports:\n      - \"8000:8000\"\n    environment:\n      APP_ENV: production\n      DB_HOST: db\n    depends_on:\n      - db\n    healthcheck:\n      test: [\"CMD\", \"curl\", \"-f\", \"http://localhost:8000/health\"]\n      interval: 30s\n      timeout: 5s\n      retries: 3\n    deploy:\n      resources:\n        limits:\n          cpus: \"1.0\"\n          memory: 512M\n\n  db:\n    image: postgres:16\n    restart: unless-stopped\n    environment:\n      POSTGRES_PASSWORD: segura\n    volumes:\n      - pgdata:/var/lib/postgresql/data\n\nvolumes:\n  pgdata:\nComandos de operación:\ndocker compose up -d\ndocker compose ps\ndocker compose logs -f api\ndocker compose down",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/08-operacion-en-produccion.html#playbook-rápido-de-incidentes",
+    "href": "chapters/08-operacion-en-produccion.html#playbook-rápido-de-incidentes",
+    "title": "11  Operación en producción",
+    "section": "11.10 10) Playbook rápido de incidentes",
+    "text": "11.10 10) Playbook rápido de incidentes\n# 1) comprobar estado y salud\ndocker ps\ndocker inspect api --format '{{.State.Status}} {{.State.Health.Status}}'\n\n# 2) revisar logs y recursos\ndocker logs --tail 200 api\ndocker stats --no-stream\n\n# 3) reiniciar servicio afectado\ndocker restart api\n\n# 4) rollback si persiste\ndocker rm -f api\ndocker run -d --name api -p 8000:8000 ghcr.io/org/mi-app:1.4.9",
+    "crumbs": [
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Operación en producción</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#mini-playbook-de-comandos-repaso-final",
+    "href": "chapters/05-Resumen.html#mini-playbook-de-comandos-repaso-final",
+    "title": "12  Resumen",
+    "section": "12.8 Mini-playbook de comandos (repaso final)",
+    "text": "12.8 Mini-playbook de comandos (repaso final)\n# build + tag\ndocker build -t mi-app:2.0 .\ndocker tag mi-app:2.0 mi-org/mi-app:2.0\n\n# ejecución y verificación\ndocker run -d --name mi-app -p 8000:8000 mi-app:2.0\ndocker ps\ndocker logs mi-app\ncurl http://localhost:8000\n\n# inspección y métricas\ndocker inspect mi-app --format '{{.Config.Image}} {{.State.Status}}'\ndocker stats --no-stream\n\n# limpieza\ndocker rm -f mi-app",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  },
+  {
+    "objectID": "chapters/05-Resumen.html#ruta-sugerida-para-seguir-profundizando",
+    "href": "chapters/05-Resumen.html#ruta-sugerida-para-seguir-profundizando",
+    "title": "12  Resumen",
+    "section": "12.9 Ruta sugerida para seguir profundizando",
+    "text": "12.9 Ruta sugerida para seguir profundizando\n\nImplementar un pipeline CI que construya, pruebe y publique imágenes.\nIncorporar escaneo de vulnerabilidades en cada build.\nDesplegar con docker compose en staging y validar rollback por tags.",
+    "crumbs": [
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Resumen</span>"
+    ]
+  }
+]

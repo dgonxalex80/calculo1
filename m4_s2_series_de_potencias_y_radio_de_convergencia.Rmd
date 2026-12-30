@@ -1,0 +1,121 @@
+---
+title: "Módulo 4 · Sesión 2: Series de potencias y radio de convergencia"
+output: html_document
+---
+
+# Series de potencias y radio de convergencia
+
+Una serie de potencias centrada en $a$ tiene forma $\sum c_n(x-a)^n$. Existe un radio $R$ tal que converge absolutamente para $|x-a|<R$, diverge para $|x-a|>R$; los extremos se prueban aparte.
+
+Prueba de razón: calcula
+
+$$
+L=\lim|c_{n+1}/c_n||x-a|.
+$$
+
+Converge cuando $L<1$. Resuelve la desigualdad para obtener intervalo abierto y analiza extremos con pruebas de series numéricas.
+
+Ejemplo $\sum x^n/n$ tiene radio 1; extremos requieren análisis separado.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Encuentra radio e intervalo de
+
+$$
+\sum_{n=0}^\infty\left(\frac{x}{3}\right)^n.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Geométrica con $|x/3|<1$. Radio 3, intervalo $(-3,3)$; en ambos extremos el término no tiende a 0.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Halla el centro y radio de
+
+$$
+\sum_{n=0}^\infty\frac{(x-2)^n}{4^n}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Centro 2; $|x-2|<4$. Radio 4, intervalo $(-2,6)$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Determina radio e intervalo de
+
+$$
+\sum_{n=1}^\infty\frac{x^n}{n^2}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Razón da $|x|<1$. En $x=\pm1$, converge absolutamente por serie $p=2$. Radio 1, intervalo $[-1,1]$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Determina el radio de
+
+$$
+\sum_{n=0}^\infty\frac{(x+1)^n}{n!}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+La razón es $|x+1|/(n+1)\to0$ para todo $x$. Radio infinito y dominio de convergencia $\mathbb R$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Encuentra radio e intervalo de
+
+$$
+\sum_{n=1}^\infty\frac{(x-3)^n}{n\,2^n}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Razón da $|x-3|/2<1$, así $1<x<5$. En 1 hay armónica alternante, converge; en 5 armónica, diverge. $R=2$, intervalo $[1,5)$.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo4.html) · [Inicio](index.html)

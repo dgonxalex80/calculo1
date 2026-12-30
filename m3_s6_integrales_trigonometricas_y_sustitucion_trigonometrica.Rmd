@@ -1,0 +1,141 @@
+---
+title: "Módulo 3 · Sesión 6: Integrales trigonométricas y sustitución trigonométrica"
+output: html_document
+---
+
+# Integrales trigonométricas y sustitución trigonométrica
+
+Para potencias de seno y coseno, usa $\sin^2x+\cos^2x=1$; si una potencia es impar, separa un factor y convierte el resto. Para
+
+$$
+\int\cos^5x\sin^{-3}x dx,
+$$
+
+una estrategia es $u=\sin x$, $du=\cos x dx$ y convertir cosenos restantes mediante $1-u^2$.
+
+Sustitución trigonométrica: $\sqrt{a^2-x^2}$ usa $x=a\sin\theta$; $\sqrt{a^2+x^2}$ usa $x=a\tan\theta$; $\sqrt{x^2-a^2}$ usa $x=a\sec\theta$. Dibuja triángulo para regresar a $x$.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Calcula
+
+$$
+\int\sin^3x\cos x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=\sin x$, $du=\cos x\,dx$.
+
+$$
+\frac{\sin^4x}{4}+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Integra
+
+$$
+\int\sin^2x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Usa $\sin^2x=(1-\cos2x)/2$.
+
+$$
+\frac x2-\frac{\sin(2x)}4+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Integra
+
+$$
+\int\cos^3x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Separa $\cos x\,dx$ y usa $\cos^2x=1-\sin^2x$.
+
+$$
+\sin x-\frac{\sin^3x}{3}+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Evalúa
+
+$$
+\int\frac{dx}{\sqrt{9-x^2}},\quad |x|<3.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$x=3\sin\theta$, con $\theta\in(-\pi/2,\pi/2)$. La integral es $\int d\theta$.
+
+$$
+\arcsin(x/3)+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Usa sustitución trigonométrica para calcular
+
+$$
+\int_0^2\sqrt{4-x^2}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$x=2\sin\theta$, $0\le\theta\le\pi/2$.
+
+$$
+4\int_0^{\pi/2}\cos^2\theta\,d\theta=\pi
+$$
+
+Coincide con el área de un cuarto de círculo de radio 2.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

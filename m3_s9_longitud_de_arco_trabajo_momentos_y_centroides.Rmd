@@ -1,0 +1,127 @@
+---
+title: "Módulo 3 · Sesión 9: Longitud de arco, trabajo, momentos y centroides"
+output: html_document
+---
+
+# Longitud de arco, trabajo, momentos y centroides
+
+Longitud de arco de $y=f(x)$:
+
+$$
+L=\int_a^b\sqrt{1+(f')^2}dx.
+$$
+
+La fórmula surge de aproximar la curva con segmentos rectos.
+
+Si fuerza variable $F(x)$ desplaza un objeto desde $a$ a $b$, trabajo $W=\int_a^bF(x)dx$. Para una lámina de densidad uniforme bajo $y=f(x)\ge0$ y sobre el eje $x$, área $A=\int f$ y momentos $M_y=\int x f(x)dx$,
+
+$$
+M_x=\frac12\int f(x)^2dx;
+$$
+
+centroide $\bar x=M_y/A$, $\bar y=M_x/A$.
+
+Las fórmulas dependen de la región y densidad; define ejes y unidades antes de integrar.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Calcula la longitud de la recta $y=2x+1$ para $0\le x\le3$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+L=\int_0^3\sqrt{1+2^2}\,dx=3\sqrt5
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Una fuerza constante de 8 N desplaza un objeto 5 m en la dirección de la fuerza. ¿Qué trabajo realiza?
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+W=\int_0^5 8\,dx=40\ \mathrm J
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Un resorte sigue $F(x)=120x$ N, con $x$ en metros. Halla el trabajo para estirarlo de 0 a 0.25 m.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+W=\int_0^{0.25}120x\,dx=3.75\ \mathrm J
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Encuentra el centroide de la región bajo $y=2$ entre $x=0$ y $x=4$ y por encima del eje $x$, con densidad uniforme.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$A=8$,
+
+$$
+M_y=\int_0^4 2x\,dx=16,
+$$
+
+$$
+M_x=\frac12\int_0^4 4\,dx=8.
+$$
+
+Por tanto $(\bar x,\bar y)=(2,1)$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Determina el centroide de la lámina bajo $y=x^2$ entre 0 y 1 y arriba del eje $x$, con densidad uniforme.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+A=\frac13,\qquad M_y=\int_0^1x^3 dx=\frac14,\qquad M_x=\frac12\int_0^1x^4 dx=\frac1{10}
+$$
+
+Así, $(\bar x,\bar y)=(3/4,3/10)$.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

@@ -1,0 +1,185 @@
+---
+title: "Prerrequisitos · trigonometría y geometría"
+output: html_document
+---
+
+# Trigonometría en cálculo
+
+## Radianes
+
+Una vuelta completa es $2\pi$ radianes; media vuelta, $\pi$. La medida en radianes es longitud de arco dividida por radio. Las fórmulas de derivación e integración trigonométrica asumen radianes.
+
+## Valores fundamentales
+
+$\sin 0=0$, $\cos0=1$, $\sin(\pi/2)=1$, $\cos(\pi/2)=0$, $\sin(\pi/6)=1/2$, $\cos(\pi/3)=1/2$. Identidad: $\sin^2x+\cos^2x=1$.
+
+## Geometría
+
+Área de círculo $\pi r^2$, longitud de circunferencia $2\pi r$, volumen de cilindro $\pi r^2h$. En optimización se expresa una cantidad con una variable y se usan estas relaciones como restricciones.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Repaso**
+
+Convierte $180^\circ$ a radianes
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\pi.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Repaso**
+
+Si $\cos x=0$ y $0\le x<2\pi$,. Encuentra sus soluciones.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+x=\pi/2,3\pi/2.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Repaso**
+
+Área de círculo radio 3
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+9\pi.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Básico**
+
+Convierte $135^\circ$ a radianes.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+135\cdot\frac{\pi}{180}=\frac{3\pi}{4}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Básico**
+
+Calcula $\sin(2\pi/3)$ y $\cos(2\pi/3)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Ángulo de referencia $\pi/3$, segundo cuadrante.
+
+$$
+\sin(2\pi/3)=\frac{\sqrt3}{2},\qquad\cos(2\pi/3)=-\frac12
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 6 · Básico**
+
+Un círculo tiene radio 5 cm. Calcula la longitud del arco subtendido por un ángulo de 1.2 radianes.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+s=r\theta=5(1.2)=6\ \mathrm{cm}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 7 · Intermedio**
+
+Resuelve $2\sin x=1$ en $[0,2\pi)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+El seno es positivo en los cuadrantes I y II.
+
+$$
+x=\frac\pi6,\frac{5\pi}6
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 8 · Intermedio**
+
+Simplifica
+
+$$
+\frac{1-\cos^2x}{\sin x}
+$$
+
+donde $\sin x\ne0$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Por identidad pitagórica, el numerador es $\sin^2 x$ y el resultado es $\sin x$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 9 · Reto**
+
+Un cilindro tiene radio 3 cm y volumen $90\pi$ cm cúbicos. Halla su altura y área lateral.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+h=\frac{90\pi}{\pi(3)^2}=10\ \mathrm{cm}
+$$
+
+Área lateral $2\pi rh=60\pi$ cm cuadrados.
+
+</details>
+
+</div>

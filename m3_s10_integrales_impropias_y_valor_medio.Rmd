@@ -1,0 +1,145 @@
+---
+title: "Módulo 3 · Sesión 10: Integrales impropias y valor medio"
+output: html_document
+---
+
+# Integrales impropias y valor medio
+
+Una integral es impropia si el intervalo es infinito o el integrando no está acotado. Define por límite.
+
+$$
+\int_1^\infty x^{-p}dx
+$$
+
+converge si $p>1$ y diverge si $p\le1$.
+
+Ejemplo
+
+$$
+\int_1^\infty 1/x^2 dx=\lim_{b\to\infty}[-1/x]_1^b=1.
+$$
+
+En $\int_0^1x^{-1/2}dx$, el límite al aproximar 0 converge a 2.
+
+Teorema del valor medio para integrales: si $f$ es continua, existe $c\in[a,b]$ con
+
+$$
+\int_a^b f=f(c)(b-a).
+$$
+
+El valor promedio es integral dividida por longitud del intervalo.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Determina si converge
+
+$$
+\int_1^\infty\frac{dx}{x^3}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$p=3>1$.
+
+$$
+\lim_{b\to\infty}\left[-\frac1{2x^2}\right]_1^b=\frac12
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Decide si converge
+
+$$
+\int_1^\infty\frac{dx}{x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\lim_{b\to\infty}\ln b=\infty,
+$$
+
+así que diverge.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Evalúa la integral impropia
+
+$$
+\int_0^4\frac{dx}{\sqrt{x}}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\lim_{a\to0^+}[2\sqrt{x}]_a^4=4
+$$
+
+La integral converge.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Determina el valor promedio de $f(x)=x^2$ en $[1,3]$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+f_{\rm prom}=\frac1{3-1}\int_1^3x^2dx=\frac{13}{3}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Estudia la convergencia de
+
+$$
+\int_{-\infty}^{\infty}\frac{dx}{1+x^2}
+$$
+
+separando ambos extremos.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Se divide en $(-\infty,0]$ y $[0,\infty)$. Cada integral converge a $\pi/2$ por la primitiva $\arctan x$. Resultado total $\pi$.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

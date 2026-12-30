@@ -1,0 +1,138 @@
+---
+title: "Prerrequisitos · funciones y gráficas"
+output: html_document
+---
+
+# Funciones, dominios y transformaciones
+
+Una función $f$ asigna a cada entrada del dominio exactamente una salida. El dominio de $f(x)=\sqrt{x-2}$ es $[2,\infty)$; el de $g(x)=1/(x-2)$ excluye $2$.
+
+## Composición e inversa
+
+$(f\circ g)(x)=f(g(x))$. Si $f(x)=2x+1$ y $g(x)=x^2$, entonces $f(g(x))=2x^2+1$. Una función inversa deshace la regla en un dominio adecuado; $e^x$ y $\ln x$ son inversas.
+
+## Gráficas básicas
+
+$y=f(x)+c$ desplaza verticalmente; $y=f(x-c)$ desplaza a la derecha; $y=-f(x)$ refleja sobre el eje $x$; $y=f(-x)$ refleja sobre el eje $y$. Estas transformaciones ayudan a interpretar límites, derivadas y áreas.
+
+## Recta secante
+
+La pendiente entre $(a,f(a))$ y $(b,f(b))$ es
+
+$$
+\frac{f(b)-f(a)}{b-a}.
+$$
+
+Al hacer que $b$ se acerque a $a$, la secante tiende a tangente: esta idea conduce a la derivada.
+
+## Lectura de gráficas
+
+Identifica dominio, interceptos, intervalos de crecimiento, valores extremos y asíntotas. Un gráfico ilustra el comportamiento, pero una demostración debe apoyarse en álgebra, límites o teoremas.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Para $f(x)=x^2-3x+2$, calcula $f(-1)$ y $f(2)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f(-1)=6$ y $f(2)=0$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Encuentra dominio y ceros de
+
+$$
+f(x)=\frac{x-2}{x+4}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Dominio $\mathbb R\setminus\{-4\}$; cero $x=2$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Básico**
+
+Describe la transformación de $y=x^2$ a $y=(x-3)^2+2$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Se traslada 3 unidades hacia la derecha y 2 hacia arriba. Vértice $(3,2)$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Si $f(x)=2x-3$ y $g(x)=x^2+1$, halla ambas composiciones.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+(f\circ g)(x)=2x^2-1,\qquad (g\circ f)(x)=(2x-3)^2+1
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Intermedio**
+
+Encuentra la inversa de $f(x)=3x-5$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Despeja $x$ en $y=3x-5$.
+
+$$
+f^{-1}(x)=\frac{x+5}{3}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 6 · Reto**
+
+Para $f(x)=\sqrt{x+1}$, calcula la pendiente entre $x=3$ y $x=3+h$, y simplifica para $h\ne0$, $h\ge-4$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+m=\frac{\sqrt{4+h}-2}{h}=\frac1{\sqrt{4+h}+2}
+$$
+
+Racionaliza numerador y denominador.
+
+</details>
+
+</div>

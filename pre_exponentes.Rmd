@@ -1,0 +1,144 @@
+---
+title: "Prerrequisitos · exponentes y logaritmos"
+output: html_document
+---
+
+# Exponenciales, logaritmos y comportamiento
+
+La función $e^x$ es positiva y $\ln x$ solo está definida para $x>0$. Identidades: $\ln(ab)=\ln a+\ln b$ para $a,b>0$, y $\ln(a^r)=r\ln a$ para $a>0$. La función $\ln$ es inversa de $e^x$.
+
+## Límites de referencia
+
+Cuando $x\to\infty$, $e^x$ crece más rápido que cualquier potencia $x^n$; $\ln x$ crece más lento que cualquier potencia positiva. Estas comparaciones permiten resolver límites al infinito.
+
+## Derivadas que aparecerán
+
+La derivada de $e^x$ es $e^x$; la de $\ln x$ es $1/x$. Con cadena, $(e^{g(x)})'=e^{g(x)}g'(x)$ y $(\ln(g(x)))'=g'(x)/g(x)$ cuando $g(x)>0$.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Simplifica
+
+$$
+\frac{2^5\cdot2^{-2}}{2^1}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+2^{5-2-1}=2^2=4.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Resuelve
+
+$$
+e^{2x}=7.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Aplica logaritmo natural: $2x=\ln7$, luego $x=(\ln7)/2$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Básico**
+
+Simplifica:
+
+$$
+\ln(16)-\ln(2).
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\ln(16/2)=\ln8=3\ln2.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Resuelve
+
+$$
+\ln(x-1)=\ln(5)
+$$
+
+e indica el dominio.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Dominio $x>1$. Igualdad por inyectividad: $x-1=5$, $x=6$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Intermedio**
+
+Escribe como un solo logaritmo
+
+$$
+2\ln a-\frac12\ln b,\quad a,b>0.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\ln\left(\frac{a^2}{\sqrt b}\right)
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 6 · Reto**
+
+Una cantidad sigue $Q(t)=80e^{0.2t}$. ¿En qué instante se duplica?
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Se exige $80e^{0.2t}=160$.
+
+$$
+t=\frac{\ln2}{0.2}=5\ln2\approx3.466
+$$
+
+En unidades de tiempo del modelo.
+
+</details>
+
+</div>

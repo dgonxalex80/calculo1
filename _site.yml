@@ -1,0 +1,116 @@
+name: "Cálculo I para Ingeniería"
+output_dir: "docs"
+navbar:
+  title: "Cálculo I · Ingeniería"
+  left:
+    - text: "Inicio"
+      href: index.html
+    - text: "Prerrequisitos"
+      menu:
+        - text: "Diagnóstico"
+          href: prerrequisitos.html
+        - text: "Álgebra"
+          href: pre_algebra.html
+        - text: "Funciones"
+          href: pre_funciones.html
+        - text: "Trigonometría"
+          href: pre_trigonometria.html
+        - text: "Exponentes y logaritmos"
+          href: pre_exponentes.html
+          
+    - text: "Módulo 1"
+      menu:
+        - text: "M1 · Límites"
+          href: modulo1.html
+        - text: "  Aproximación intuitiva y registros"
+          href: m1_s1_aproximacion_intuitiva_y_registros.html
+        - text: "  Leyes de límites y técnicas algebraicas"
+          href: m1_s2_leyes_de_limites_y_tecnicas_algebraicas.html
+        - text: "  Límites trigonométricos"
+          href: m1_s3_limites_trigonometricos.html
+        - text: "  Límites laterales y límites infinitos"
+          href: m1_s4_limites_laterales_y_limites_infinitos.html
+        - text: "  Límites al infinito y asíntotas"
+          href: m1_s5_limites_al_infinito_y_asintotas.html
+        - text: "  Definición formal y teorema del sándwich"
+          href: m1_s6_definicion_formal_y_teorema_del_sandwich.html
+          
+    - text: "Módulo 2"
+      menu:
+        - text: "M2 · Derivada"
+          href: modulo2.html
+        - text: "  Definición de derivada y cociente de diferencias"
+          href: m2_s1_definicion_de_derivada_y_cociente_de_diferencias.html
+        - text: "  Recta tangente, velocidad y aproximación lineal"
+          href: m2_s2_recta_tangente_velocidad_y_aproximacion_lineal.html
+        - text: "  Reglas de derivación"
+          href: m2_s3_reglas_de_derivacion.html
+        - text: "  Regla de la cadena y derivación implícita"
+          href: m2_s4_regla_de_la_cadena_y_derivacion_implicita.html
+        - text: "  Crecimiento, extremos y teorema del valor medio"
+          href: m2_s5_crecimiento_extremos_y_teorema_del_valor_medio.html
+        - text: "  Concavidad y trazado de curvas"
+          href: m2_s6_concavidad_y_trazado_de_curvas.html
+        - text: "  Optimización de funciones"
+          href: m2_s7_optimizacion_de_funciones.html
+        - text: "  Razones relacionadas y regla de L’Hôpital"
+          href: m2_s8_razones_relacionadas_y_regla_de_lhopital.html
+
+    - text: "Módulo 3"
+      menu:
+        - text: "M3 · Integral"
+          href: modulo3.html
+        - text: "  Antiderivadas e integral indefinida"
+          href: m3_s1_antiderivadas_e_integral_indefinida.html
+        - text: "  Suma de Riemann e integral definida"
+          href: m3_s2_suma_de_riemann_e_integral_definida.html
+        - text: "  Teorema fundamental del cálculo"
+          href: m3_s3_teorema_fundamental_del_calculo.html
+        - text: "  Sustitución u"
+          href: m3_s4_sustitucion_u.html
+        - text: "  Integración por partes"
+          href: m3_s5_integracion_por_partes.html
+        - text: "  Integrales trigonométricas y sustitución trigonométrica"
+          href: m3_s6_integrales_trigonometricas_y_sustitucion_trigonometrica.html
+        - text: "  Fracciones parciales"
+          href: m3_s7_fracciones_parciales.html
+        - text: "  Áreas entre curvas y volúmenes"
+          href: m3_s8_areas_entre_curvas_y_volumenes.html
+        - text: "  Longitud de arco, trabajo, momentos y centroides"
+          href: m3_s9_longitud_de_arco_trabajo_momentos_y_centroides.html
+        - text: "  Integrales impropias y valor medio"
+          href: m3_s10_integrales_impropias_y_valor_medio.html
+
+    - text: "Módulo 4"
+      menu:
+        - text: "M4 · Series"
+          href: modulo4.html
+        - text: "  Sucesiones y series numéricas"
+          href: m4_s1_sucesiones_y_series_numericas.html
+        - text: "  Series de potencias y radio de convergencia"
+          href: m4_s2_series_de_potencias_y_radio_de_convergencia.html
+        - text: "  Taylor y Maclaurin"
+          href: m4_s3_taylor_y_maclaurin.html
+        - text: "  Aplicaciones y aproximación del error"
+          href: m4_s4_aplicaciones_y_aproximacion_del_error.html
+
+    - text: "Talleres"
+      menu:
+        - text: "Límites"
+          href: taller_limites.html
+        - text: "Derivadas y aplicaciones"
+          href: taller_derivadas.html
+        - text: "Integrales"
+          href: taller_integrales.html
+        - text: "Series e integrador"
+          href: taller_series.html
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    toc_float:
+      collapsed: false
+      smooth_scroll: true
+    number_sections: false
+    highlight: tango
+    css: styles.css

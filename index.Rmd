@@ -1,0 +1,46 @@
+---
+title: "Cálculo I · guía de estudio"
+output: html_document
+---
+
+# Aprende cálculo con comprensión
+
+Esta guía acompaña **Cálculo 1 (131235)** para programas de Ingeniería de la Universidad Autónoma de Occidente. Sigue los cuatro módulos del programa de curso: límites, derivada, integral y series. Cada sesión tiene una página propia con explicaciones, ejemplos desarrollados, verificaciones y conexiones con problemas aplicados. Cada sesión incluye una práctica escalonada con ejercicios y respuestas ocultas individualmente; los talleres también ofrecen pistas y respuestas razonadas.
+
+> **Ruta sugerida:** realiza el diagnóstico, refuerza los prerrequisitos necesarios y estudia cada módulo en secuencia. En cada ejercicio, define primero las variables, identifica el concepto, resuelve paso a paso y verifica la respuesta. En aplicaciones, interpreta unidades y sentido físico.
+
+## Mapa del curso
+
+| Módulo | Idea central | Qué podrás hacer |
+|---|---|---|
+| 1 · Límites y continuidad | Aproximar el comportamiento local y al infinito | Calcular límites y analizar continuidad y asíntotas |
+| 2 · Derivada | Medir cambio instantáneo | Derivar, analizar curvas, optimizar y modelar tasas relacionadas |
+| 3 · Integral | Acumular cambio | Calcular integrales y aplicarlas a áreas, volúmenes y magnitudes físicas |
+| 4 · Series | Aproximar funciones con polinomios | Analizar series de potencia y construir Taylor/Maclaurin |
+
+## Prerrequisitos
+
+- [Diagnóstico y ruta de nivelación](prerrequisitos.html)
+- [Álgebra y ecuaciones](pre_algebra.html)
+- [Funciones y gráficas](pre_funciones.html)
+- [Trigonometría y geometría](pre_trigonometria.html)
+- [Exponentes, logaritmos y notación](pre_exponentes.html)
+
+## Practica a tu ritmo
+
+El banco de ejercicios combina repaso, nivel básico, intermedio y reto. En los índices de cada módulo encontrarás enlaces directos a la práctica de cada sesión.
+
+- [Módulo 1 · Límites y continuidad](modulo1.html)
+- [Módulo 2 · Derivada](modulo2.html)
+- [Módulo 3 · Integral](modulo3.html)
+- [Módulo 4 · Series](modulo4.html)
+
+## Talleres
+
+[Taller de límites](taller_limites.html) · [Taller de derivadas y aplicaciones](taller_derivadas.html) · [Taller de integrales](taller_integrales.html) · [Taller de series e integrador](taller_series.html)
+
+## Estrategia para aprender
+
+El cálculo conecta tres registros: fórmula, gráfico y descripción verbal. Cambia entre ellos: por ejemplo, una derivada positiva significa pendiente local positiva y crecimiento de la función. No memorices una fórmula sin revisar hipótesis: el teorema del valor medio exige continuidad en el intervalo cerrado y derivabilidad en el abierto.
+
+El programa plantea el uso de herramientas computacionales para aproximar y modelar. Usa GeoGebra, Desmos, Octave o una calculadora para explorar; después explica por qué el resultado tiene sentido y cómo depende de los supuestos del modelo.

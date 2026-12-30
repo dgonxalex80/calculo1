@@ -1,0 +1,129 @@
+---
+title: "Módulo 3 · Sesión 8: Áreas entre curvas y volúmenes"
+output: html_document
+---
+
+# Áreas entre curvas y volúmenes
+
+Área entre $y=f(x)$ y $y=g(x)$, con $f\ge g$: $A=\int_a^b(f-g)dx$. Encuentra intersecciones y revisa cuál gráfica está arriba en cada tramo.
+
+Volumen por discos:
+
+$$
+V=\pi\int_a^b R(x)^2dx.
+$$
+
+Arandelas:
+
+$$
+V=\pi\int_a^b(R^2-r^2)dx.
+$$
+
+Cascarones cilíndricos:
+
+$$
+V=2\pi\int (radio)(altura)dx.
+$$
+
+Escoge eje de integración para simplificar.
+
+Ejemplo región bajo $y=x$ entre 0 y 1 girada alrededor de x:
+
+$$
+V=\pi\int_0^1x^2dx=\pi/3.
+$$
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Halla el área bajo $y=3x$ entre $x=0$ y $x=2$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\int_0^2 3x\,dx=6
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Calcula el área entre $y=4$ y $y=x^2$ desde $x=-2$ hasta $x=2$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+A=\int_{-2}^{2}(4-x^2)dx=\frac{32}{3}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Gira alrededor del eje $x$ la región bajo $y=x^2$, $0\le x\le2$. Halla el volumen por discos.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+V=\pi\int_0^2 x^4\,dx=\frac{32\pi}{5}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Gira entre $y=3$ y $y=x+1$ para $0\le x\le2$ alrededor del eje $x$. Calcula el volumen con arandelas.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+V=\pi\int_0^2[9-(x+1)^2]dx=\frac{28\pi}{3}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Gira alrededor del eje $y$ la región delimitada por $y=4-x^2$, el eje $x$ y el eje $y$ en el primer cuadrante. Usa cascarones cilíndricos.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Radio $x$, altura $4-x^2$, $0\le x\le2$.
+
+$$
+V=2\pi\int_0^2x(4-x^2)\,dx=8\pi
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

@@ -1,0 +1,151 @@
+---
+title: "Módulo 1 · Sesión 3: Límites trigonométricos"
+output: html_document
+---
+
+# Límites trigonométricos
+
+En radianes,
+
+$$
+\lim_{x\to0}\frac{\sin x}{x}=1
+$$
+
+y
+
+$$
+\lim_{x\to0}\frac{1-\cos x}{x^2}=1/2.
+$$
+
+También
+
+$$
+\lim_{x\to0}\frac{\tan x}{x}=1.
+$$
+
+Ejemplo:
+
+$$
+\lim_{x\to0}\frac{1-\cos(3x)}{x\tan(2x)}.
+$$
+
+Reescribe como
+
+$$
+\frac{1-\cos(3x)}{(3x)^2}\cdot\frac92\cdot\frac{2x}{\tan(2x)}\xrightarrow[x\to0]{}\frac12\cdot\frac92\cdot1=9/4.
+$$
+
+El argumento debe tender a cero; no uses estas identidades en grados.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Calcula
+
+$$
+\lim_{x\to0}\frac{\sin(5x)}{x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+5\lim_{x\to0}\frac{\sin(5x)}{5x}=5
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Calcula
+
+$$
+\lim_{x\to0}\frac{\tan(3x)}{2x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Multiplica y divide por $3x$. Límite $3/2$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Evalúa
+
+$$
+\lim_{x\to0}\frac{1-\cos(4x)}{x^2}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+16\lim_{x\to0}\frac{1-\cos(4x)}{(4x)^2}=8
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Calcula
+
+$$
+\lim_{x\to0}\frac{\sin(2x)}{\sin(7x)}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac27\lim_{x\to0}\frac{\sin(2x)/(2x)}{\sin(7x)/(7x)}=\frac27
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Evalúa
+
+$$
+\lim_{x\to0}\frac{\sin^2(3x)}{1-\cos(2x)}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Como $1-\cos(2x)=2\sin^2x$, resulta
+
+$$
+\frac12[\sin(3x)/\sin x]^2\to9/2.
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo1.html) · [Inicio](index.html)

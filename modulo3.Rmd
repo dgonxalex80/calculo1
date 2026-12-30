@@ -1,0 +1,21 @@
+---
+title: "Módulo 3 · Integral"
+output: html_document
+---
+
+# Integral
+
+El programa oficial organiza este módulo dentro de Cálculo I. Estudia las sesiones en orden; cada página incluye intuición, fórmulas, procedimientos y aplicaciones. Usa el enlace **Ejercicios** para ir directamente a la práctica escalonada.
+
+## Sesiones
+
+- [1. Antiderivadas e integral indefinida](m3_s1_antiderivadas_e_integral_indefinida.html) · [Ejercicios](m3_s1_antiderivadas_e_integral_indefinida.html#practica-escalonada)
+- [2. Suma de Riemann e integral definida](m3_s2_suma_de_riemann_e_integral_definida.html) · [Ejercicios](m3_s2_suma_de_riemann_e_integral_definida.html#practica-escalonada)
+- [3. Teorema fundamental del cálculo](m3_s3_teorema_fundamental_del_calculo.html) · [Ejercicios](m3_s3_teorema_fundamental_del_calculo.html#practica-escalonada)
+- [4. Sustitución u](m3_s4_sustitucion_u.html) · [Ejercicios](m3_s4_sustitucion_u.html#practica-escalonada)
+- [5. Integración por partes](m3_s5_integracion_por_partes.html) · [Ejercicios](m3_s5_integracion_por_partes.html#practica-escalonada)
+- [6. Integrales trigonométricas y sustitución trigonométrica](m3_s6_integrales_trigonometricas_y_sustitucion_trigonometrica.html) · [Ejercicios](m3_s6_integrales_trigonometricas_y_sustitucion_trigonometrica.html#practica-escalonada)
+- [7. Fracciones parciales](m3_s7_fracciones_parciales.html) · [Ejercicios](m3_s7_fracciones_parciales.html#practica-escalonada)
+- [8. Áreas entre curvas y volúmenes](m3_s8_areas_entre_curvas_y_volumenes.html) · [Ejercicios](m3_s8_areas_entre_curvas_y_volumenes.html#practica-escalonada)
+- [9. Longitud de arco, trabajo, momentos y centroides](m3_s9_longitud_de_arco_trabajo_momentos_y_centroides.html) · [Ejercicios](m3_s9_longitud_de_arco_trabajo_momentos_y_centroides.html#practica-escalonada)
+- [10. Integrales impropias y valor medio](m3_s10_integrales_impropias_y_valor_medio.html) · [Ejercicios](m3_s10_integrales_impropias_y_valor_medio.html#practica-escalonada)

@@ -1,0 +1,115 @@
+---
+title: "Módulo 1 · Sesión 4: Límites laterales y límites infinitos"
+output: html_document
+---
+
+# Límites laterales y límites infinitos
+
+$\lim_{x\to a^-}f(x)$ se aproxima desde valores menores; $a^+$, desde mayores. El límite bilateral existe si y solo si ambos límites laterales existen y coinciden.
+
+Para $|x-3|/(x^2-9)$, factoriza denominador $(x-3)(x+3)$. A la izquierda, $|x-3|=-(x-3)$ y el cociente tiende a $-1/6$; a la derecha tiende a $1/6$. No hay límite bilateral.
+
+Si la función crece sin cota al acercarse a $a$, escribimos límite infinito; no es un límite real finito. Esto puede generar asíntota vertical $x=a$.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Halla los límites laterales de $|x|/x$ en cero.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Por izquierda $-1$; por derecha $1$. No existe el límite bilateral.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Determina
+
+$$
+\lim_{x\to2^-}\frac1{x-2},\qquad \lim_{x\to2^+}\frac1{x-2}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Denominador negativo pequeño por izquierda y positivo pequeño por derecha. Resultados $-\infty$ y $+\infty$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Calcula los límites laterales de
+
+$$
+\frac{x+1}{(x-3)^2}
+$$
+
+al acercarse a 3.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Por ambos lados el numerador tiende a 4 y denominador a cero positivo. Ambos límites son $+\infty$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Para
+
+$$
+f(x)=\begin{cases}2x+1,&x<2\\ax-1,&x\ge2\end{cases},
+$$
+
+determina $a$ para que exista el límite en 2.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Izquierda 5, derecha $2a-1$. Igualando: $a=3$ y el límite es 5.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Clasifica las discontinuidades de
+
+$$
+f(x)=\frac{x^2-1}{(x-1)(x+2)}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Para $x\ne1,-2$, $f(x)=(x+1)/(x+2)$. En 1 hay hueco removible con límite $2/3$. En $-2$ hay asíntota vertical porque el numerador no se anula.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo1.html) · [Inicio](index.html)

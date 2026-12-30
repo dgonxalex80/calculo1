@@ -1,0 +1,17 @@
+---
+title: "Módulo 1 · Límites y continuidad"
+output: html_document
+---
+
+# Límites y continuidad
+
+El programa oficial organiza este módulo dentro de Cálculo I. Estudia las sesiones en orden; cada página incluye intuición, fórmulas, procedimientos y aplicaciones. Usa el enlace **Ejercicios** para ir directamente a la práctica escalonada.
+
+## Sesiones
+
+- [1. Aproximación intuitiva y registros](m1_s1_aproximacion_intuitiva_y_registros.html) · [Ejercicios](m1_s1_aproximacion_intuitiva_y_registros.html#practica-escalonada)
+- [2. Leyes de límites y técnicas algebraicas](m1_s2_leyes_de_limites_y_tecnicas_algebraicas.html) · [Ejercicios](m1_s2_leyes_de_limites_y_tecnicas_algebraicas.html#practica-escalonada)
+- [3. Límites trigonométricos](m1_s3_limites_trigonometricos.html) · [Ejercicios](m1_s3_limites_trigonometricos.html#practica-escalonada)
+- [4. Límites laterales y límites infinitos](m1_s4_limites_laterales_y_limites_infinitos.html) · [Ejercicios](m1_s4_limites_laterales_y_limites_infinitos.html#practica-escalonada)
+- [5. Límites al infinito y asíntotas](m1_s5_limites_al_infinito_y_asintotas.html) · [Ejercicios](m1_s5_limites_al_infinito_y_asintotas.html#practica-escalonada)
+- [6. Definición formal y teorema del sándwich](m1_s6_definicion_formal_y_teorema_del_sandwich.html) · [Ejercicios](m1_s6_definicion_formal_y_teorema_del_sandwich.html#practica-escalonada)

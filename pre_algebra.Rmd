@@ -1,0 +1,238 @@
+---
+title: "Prerrequisitos · álgebra y ecuaciones"
+output: html_document
+---
+
+# Herramientas algebraicas para cálculo
+
+## Factorización y cancelación
+
+$x^2-a^2=(x-a)(x+a)$. Por eso, para $x\ne a$,
+
+$$
+\frac{x^2-a^2}{x-a}=x+a.
+$$
+
+La expresión original no está definida en $a$; la expresión simplificada sí. Esta diferencia explica muchas discontinuidades removibles.
+
+No canceles términos que estén sumando: $\frac{x+2}{x}$ no se reduce a $2$. Solo pueden cancelarse factores comunes.
+
+## Fracciones y potencias
+
+$$
+\frac ab+\frac cd=\frac{ad+bc}{bd},
+$$
+
+siempre que los denominadores sean no nulos. Reglas de potencias (para base positiva si los exponentes son reales): $x^a x^b=x^{a+b}$, $(x^a)^b=x^{ab}$, $x^{-a}=1/x^a$ para $x\ne0$.
+
+## Ecuaciones cuadráticas
+
+$x^2-5x+6=0$ factoriza $(x-2)(x-3)=0$, de modo que $x=2$ o $x=3$. Las soluciones de la ecuación determinan ceros, intersecciones y puntos críticos.
+
+## Desigualdades e intervalos
+
+Multiplicar una desigualdad por número negativo invierte el sentido. $x>2$ se escribe $(2,\infty)$; $x\ge2$, $[2,\infty)$. El dominio de una expresión se restringe: denominadores no nulos y radicandos de raíces pares no negativos.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Repaso**
+
+Factoriza:
+
+$$
+x^2-4x+4
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+(x-2)^2.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Repaso**
+
+Resuelve:
+
+$$
+x^2=9
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+x=\pm3.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Repaso**
+
+Dominio de $1/(x-4)$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\mathbb R\setminus\{4\}.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Repaso**
+
+Dominio de $\sqrt{2x+6}$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+[-3,\infty).
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Básico**
+
+Factoriza
+
+$$
+x^3-27.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Diferencia de cubos: $(x-3)(x^2+3x+9)$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 6 · Básico**
+
+Simplifica
+
+$$
+\frac{x^2-5x+6}{x-2},\quad x\ne2.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Factoriza $(x-2)(x-3)$ y cancela el factor común. Resultado: $x-3$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 7 · Básico**
+
+Resuelve
+
+$$
+2x^2-5x-3=0.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$(2x+1)(x-3)=0$. Así, $x=-1/2$ o $x=3$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 8 · Intermedio**
+
+Resuelve la desigualdad
+
+$$
+-3(2x-1)\le 9.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$-6x\le6$; al dividir por $-6$ cambia el signo. $x\ge-1$, intervalo $[-1,\infty)$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 9 · Intermedio**
+
+Reduce a una fracción única
+
+$$
+\frac{2}{x-1}-\frac{1}{x+1}
+$$
+
+e indica restricciones.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{2(x+1)-(x-1)}{(x-1)(x+1)}=\frac{x+3}{x^2-1}
+$$
+
+Se excluyen $x=\pm1$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 10 · Reto**
+
+Racionaliza
+
+$$
+\frac{\sqrt{x+5}-3}{x-4},\quad x\ge-5,\quad x\ne4.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Multiplica por el conjugado.
+
+$$
+\frac{x-4}{(x-4)(\sqrt{x+5}+3)}=\frac1{\sqrt{x+5}+3}
+$$
+
+</details>
+
+</div>

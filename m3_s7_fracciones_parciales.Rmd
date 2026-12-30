@@ -1,0 +1,143 @@
+---
+title: "Módulo 3 · Sesión 7: Fracciones parciales"
+output: html_document
+---
+
+# Fracciones parciales
+
+Para función racional propia, factoriza denominador y expresa en fracciones simples. Ejemplo $1/(x(x+1))=1/x-1/(x+1)$; integral $\ln|x|-\ln|x+1|+C$.
+
+Con factor lineal repetido incluye términos $A/(x-a)+B/(x-a)^2+\cdots$. Para factor cuadrático irreducible usa numerador lineal. Si el grado del numerador no es menor, divide primero.
+
+La verificación por derivación es especialmente útil para detectar errores de coeficientes.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Descompón
+
+$$
+\frac3{x(x+3)}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Busca $A/x+B/(x+3)$. Al resolver, $A=1$, $B=-1$.
+
+$$
+\frac3{x(x+3)}=\frac1x-\frac1{x+3}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Evalúa
+
+$$
+\int\frac{dx}{(x-1)(x+1)}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac1{(x-1)(x+1)}=\frac12\left(\frac1{x-1}-\frac1{x+1}\right)
+$$
+
+Integral:
+
+$$
+\frac12\ln|(x-1)/(x+1)|+C.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Descompón e integra
+
+$$
+\int\frac{2x+3}{x(x+1)^2}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{2x+3}{x(x+1)^2}=\frac3x-\frac3{x+1}-\frac1{(x+1)^2}
+$$
+
+Integral: $3\ln|x|-3\ln|x+1|+1/(x+1)+C$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Integra
+
+$$
+\int\frac{x^2+1}{x-1}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Divide: $(x^2+1)/(x-1)=x+1+2/(x-1)$.
+
+$$
+\frac{x^2}{2}+x+2\ln|x-1|+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Evalúa
+
+$$
+\int\frac{2x+5}{(x-1)(x^2+1)}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+La descomposición es
+
+$$
+\frac{7/2}{x-1}+\frac{-(7/2)x-3/2}{x^2+1}.
+$$
+
+$$
+\frac72\ln|x-1|-\frac74\ln(x^2+1)-\frac32\arctan x+C
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

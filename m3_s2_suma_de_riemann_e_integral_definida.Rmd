@@ -1,0 +1,117 @@
+---
+title: "Módulo 3 · Sesión 2: Suma de Riemann e integral definida"
+output: html_document
+---
+
+# Suma de Riemann e integral definida
+
+Divide $[a,b]$ en subintervalos, elige puntos $x_i^*$ y suma
+
+$$
+\sum f(x_i^*)\Delta x.
+$$
+
+Si las sumas tienden a un límite cuando el ancho máximo tiende a cero, ese límite es $\int_a^b f(x)dx$.
+
+Geométricamente, es área neta: regiones bajo el eje cuentan negativas. La integral mide acumulación; por ejemplo caudal integrado en tiempo produce volumen acumulado.
+
+Para $f(x)=x$ en $[0,1]$, el área triangular vale $1/2$. La integral se formaliza con sumas, y el teorema fundamental da una herramienta práctica para calcularla.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Divide $[0,6]$ en 3 subintervalos iguales e identifica los extremos derechos.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$\Delta x=2$; puntos derechos 2, 4 y 6.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Usa sumas derechas con $n=4$ para aproximar $\int_0^4x\,dx$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+R_4=1(1+2+3+4)=10
+$$
+
+El área exacta es 8; la suma derecha sobreestima para función creciente.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Calcula $\int_0^3(2x+1)\,dx$ interpretando el área como trapecio.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Alturas 1 y 7, base 3.
+
+$$
+A=\frac{1+7}{2}(3)=12
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Determina geométricamente
+
+$$
+\int_{-2}^{2}x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Las dos regiones triangulares tienen misma área 2, pero signos opuestos; integral neta 0.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Usa sumas de Riemann con extremos derechos para calcular $\int_0^1x^2\,dx$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$\Delta x=1/n$, $x_i=i/n$.
+
+$$
+R_n=\frac1{n^3}\sum_{i=1}^n i^2=\frac{n(n+1)(2n+1)}{6n^3}\longrightarrow\frac13
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

@@ -1,0 +1,129 @@
+---
+title: "Módulo 4 · Sesión 3: Taylor y Maclaurin"
+output: html_document
+---
+
+# Taylor y Maclaurin
+
+Polinomio de Taylor de grado $n$ alrededor de $a$:
+
+$$P_n(x)=\sum_{k=0}^n\frac{f^{(k)}(a)}{k!}(x-a)^k.$$
+
+Maclaurin usa $a=0$. Series clásicas: $e^x=\sum x^n/n!$;
+
+$$
+\sin x=\sum(-1)^n x^{2n+1}/(2n+1)!;
+$$
+
+$$
+\cos x=\sum(-1)^n x^{2n}/(2n)!;
+$$
+
+$1/(1-x)=\sum x^n$ para $|x|<1$.
+
+Taylor aproxima cerca del centro; el error depende de derivadas de orden superior y distancia al centro.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Escribe el polinomio de Maclaurin de grado 3 para $e^x$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+P_3(x)=1+x+\frac{x^2}{2}+\frac{x^3}{6}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Escribe el polinomio de Maclaurin de grado 4 para $\cos x$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+P_4(x)=1-\frac{x^2}{2}+\frac{x^4}{24}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Halla el polinomio de Taylor de grado 2 de $\ln x$ alrededor de $a=1$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f(1)=0$, $f'(1)=1$, $f''(1)=-1$.
+
+$$
+P_2(x)=(x-1)-\frac{(x-1)^2}{2}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Usa la serie geométrica para expandir
+
+$$
+\frac1{1+x^2}
+$$
+
+alrededor de cero e indica convergencia.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac1{1+x^2}=\sum_{n=0}^\infty(-1)^n x^{2n}=1-x^2+x^4-\cdots
+$$
+
+Converge cuando $|x|<1$; en $x=\pm1$ los términos no tienden a cero.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Obtén los primeros tres términos no nulos de la serie de $x\sin(x^2)$ alrededor de cero.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Sustituye $x^2$ en $\sin u=u-u^3/3!+u^5/5!-\cdots$ y multiplica por $x$.
+
+$$
+x^3-\frac{x^7}{6}+\frac{x^{11}}{120}+\cdots
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo4.html) · [Inicio](index.html)

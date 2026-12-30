@@ -1,0 +1,145 @@
+---
+title: "Módulo 3 · Sesión 3: Teorema fundamental del cálculo"
+output: html_document
+---
+
+# Teorema fundamental del cálculo
+
+Parte I: si $f$ es continua,
+
+$$
+G(x)=\int_a^x f(t)dt
+$$
+
+tiene derivada $G'(x)=f(x)$. Parte II: si $F'=f$, entonces
+
+$$
+\int_a^b f(x)dx=F(b)-F(a).
+$$
+
+Ejemplo
+
+$$
+\int_0^2(3x^2+1)dx=[x^3+x]_0^2=10.
+$$
+
+El resultado es área neta.
+
+Cuidado: al evaluar $F(b)-F(a)$, se sustituye en toda la antiderivada; paréntesis reducen errores de signos.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Evalúa
+
+$$
+\int_1^3 2x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+[x^2]_1^3=9-1=8
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Si
+
+$$
+G(x)=\int_0^x\cos t\,dt,
+$$
+
+encuentra $G'(x)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Por el teorema fundamental, $G'(x)=\cos x$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Calcula
+
+$$
+\int_0^\pi\sin x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+[-\cos x]_0^\pi=1-(-1)=2
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Deriva
+
+$$
+H(x)=\int_1^{x^2}\sqrt{1+t^2}\,dt.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Usa teorema fundamental y cadena.
+
+$$
+H'(x)=2x\sqrt{1+x^4}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Calcula la derivada de
+
+$$
+K(x)=\int_{x}^{2x}e^{-t^2}\,dt.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Es diferencia de dos integrales con límite superior variable.
+
+$$
+K'(x)=2e^{-4x^2}-e^{-x^2}
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

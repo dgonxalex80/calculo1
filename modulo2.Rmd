@@ -1,0 +1,19 @@
+---
+title: "Módulo 2 · Derivada"
+output: html_document
+---
+
+# Derivada
+
+El programa oficial organiza este módulo dentro de Cálculo I. Estudia las sesiones en orden; cada página incluye intuición, fórmulas, procedimientos y aplicaciones. Usa el enlace **Ejercicios** para ir directamente a la práctica escalonada.
+
+## Sesiones
+
+- [1. Definición de derivada y cociente de diferencias](m2_s1_definicion_de_derivada_y_cociente_de_diferencias.html) · [Ejercicios](m2_s1_definicion_de_derivada_y_cociente_de_diferencias.html#practica-escalonada)
+- [2. Recta tangente, velocidad y aproximación lineal](m2_s2_recta_tangente_velocidad_y_aproximacion_lineal.html) · [Ejercicios](m2_s2_recta_tangente_velocidad_y_aproximacion_lineal.html#practica-escalonada)
+- [3. Reglas de derivación](m2_s3_reglas_de_derivacion.html) · [Ejercicios](m2_s3_reglas_de_derivacion.html#practica-escalonada)
+- [4. Regla de la cadena y derivación implícita](m2_s4_regla_de_la_cadena_y_derivacion_implicita.html) · [Ejercicios](m2_s4_regla_de_la_cadena_y_derivacion_implicita.html#practica-escalonada)
+- [5. Crecimiento, extremos y teorema del valor medio](m2_s5_crecimiento_extremos_y_teorema_del_valor_medio.html) · [Ejercicios](m2_s5_crecimiento_extremos_y_teorema_del_valor_medio.html#practica-escalonada)
+- [6. Concavidad y trazado de curvas](m2_s6_concavidad_y_trazado_de_curvas.html) · [Ejercicios](m2_s6_concavidad_y_trazado_de_curvas.html#practica-escalonada)
+- [7. Optimización de funciones](m2_s7_optimizacion_de_funciones.html) · [Ejercicios](m2_s7_optimizacion_de_funciones.html#practica-escalonada)
+- [8. Razones relacionadas y regla de L’Hôpital](m2_s8_razones_relacionadas_y_regla_de_lhopital.html) · [Ejercicios](m2_s8_razones_relacionadas_y_regla_de_lhopital.html#practica-escalonada)

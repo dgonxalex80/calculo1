@@ -1,0 +1,141 @@
+---
+title: "Módulo 3 · Sesión 5: Integración por partes"
+output: html_document
+---
+
+# Integración por partes
+
+Proviene de regla del producto:
+
+$$
+\int u\,dv=uv-\int v\,du.
+$$
+
+Escoge $u$ cuya derivada simplifique y $dv$ fácil de integrar.
+
+Ejemplo $\int x e^x dx$: $u=x$, $dv=e^x dx$; resulta $xe^x-e^x+C=e^x(x-1)+C$. Para $\int x\arctan x dx$, toma $u=\arctan x$, $dv=x dx$; luego
+
+$$
+x^2\arctan x/2-\frac12\int x^2/(1+x^2)dx.
+$$
+
+Verifica la respuesta derivando.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Evalúa
+
+$$
+\int x\cos x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=x$, $dv=\cos x\,dx$.
+
+$$
+x\sin x+\cos x+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Evalúa
+
+$$
+\int\ln x\,dx,\quad x>0.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$u=\ln x$, $dv=dx$.
+
+$$
+x\ln x-x+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Calcula
+
+$$
+\int x^2 e^x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Integra por partes dos veces.
+
+$$
+e^x(x^2-2x+2)+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Calcula
+
+$$
+\int_0^1 x e^{2x}\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Una antiderivada es $e^{2x}(x/2-1/4)$. Al evaluar: $(e^2+1)/4$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Evalúa
+
+$$
+\int e^x\sin x\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Integra por partes dos veces: $I=e^x\sin x-e^x\cos x-I$. Así,
+
+$$
+I=\frac{e^x}{2}(\sin x-\cos x)+C
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)

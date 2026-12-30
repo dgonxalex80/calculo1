@@ -1,0 +1,141 @@
+---
+title: "Taller · integrales y aplicaciones"
+output: html_document
+---
+
+# Taller basado en el material del curso
+
+## 1. Sustitución
+
+Calcula
+
+$$
+\int x^5\sqrt{x^3+1}\,dx.
+$$
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+$u=x^3+1$, observa $x^5dx=x^3(x^2dx)$ y $du=3x^2dx$.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$x^2dx=du/3$; escribe $x^5dx=x^3x^2dx=(u-1)du/3$. Entonces
+
+$$
+\frac13\int(u-1)u^{1/2}du=\frac{2}{15}u^{5/2}-\frac{2}{9}u^{3/2}+C;
+$$
+
+sustituye $u=x^3+1$.
+
+</details>
+
+## 2. Por partes
+
+$\int x\arctan x\,dx$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Toma $u=\arctan x$, $dv=x dx$. Resultado
+
+$$
+\frac{x^2}{2}\arctan x-\frac12\int\frac{x^2}{1+x^2}dx=\frac{x^2+1}{2}\arctan x-\frac{x}{2}+C.
+$$
+
+</details>
+
+## 3. Integral trigonométrica
+
+$$
+\int\frac{\cos^5x}{\sin^3x}dx.
+$$
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Separa un factor $\cos x dx$ y usa $u=\sin x$.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\int(1-u^2)^2/u^3du=\int(u^{-3}-2u^{-1}+u)du=-1/(2u^2)-2\ln|u|+u^2/2+C.
+$$
+
+Sustituye $u=\sin x$ para obtener $-1/(2\sin^2x)-2\ln|\sin x|+\sin^2x/2+C$.
+
+</details>
+
+## 4. Sustitución exponencial
+
+$$
+\int e^{\sin x}\sin(2x)dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$\sin(2x)=2\sin x\cos x$. Con $u=\sin x$, queda
+
+$$
+2\int ue^u du=2e^u(u-1)+C=2e^{\sin x}(\sin x-1)+C.
+$$
+
+</details>
+
+## 5. Área entre curvas
+
+Encuentra el área entre $y=x$ y $y=x^2$ en $[0,1]$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$x\ge x^2$ en el intervalo.
+
+$$
+A=\int_0^1(x-x^2)dx=1/2-1/3=1/6
+$$
+
+unidades cuadradas.
+
+</details>
+
+## 6. Volumen por discos
+
+Gira la región bajo $y=\sqrt{x}$, $0\le x\le4$, alrededor del eje $x$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+V=\pi\int_0^4(\sqrt{x})^2dx=\pi\int_0^4x dx=8\pi
+$$
+
+unidades cúbicas.
+
+</details>
+
+## 7. Integral impropia
+
+Evalúa
+
+$$
+\int_1^\infty x^{-2}dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\lim_{b\to\infty}[-1/x]_1^b=1.
+$$
+
+Converge.
+
+</details>

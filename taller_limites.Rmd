@@ -1,0 +1,155 @@
+---
+title: "Taller · límites y continuidad"
+output: html_document
+---
+
+# Práctica guiada
+
+Trabaja primero en papel. Las pistas se pueden desplegar una a una; abre la respuesta después de intentar resolver.
+
+## 1. Límite algebraico
+
+Calcula
+
+$$
+\lim_{x\to64}\frac{\sqrt{x}-8}{\sqrt[3]{x}-4}.
+$$
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Usa $u=x^{1/6}$; entonces $\sqrt{x}=u^3$ y $\sqrt[3]x=u^2$. Factoriza numerador y denominador.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+La expresión se convierte en
+
+$$
+(u^3-8)/(u^2-4)=(u-2)(u^2+2u+4)/[(u-2)(u+2)].
+$$
+
+Al tender $u\to2$, queda $12/4=3$.
+
+</details>
+
+## 2. Límite trigonométrico
+
+Calcula
+
+$$
+\lim_{x\to0}\frac{1-\cos(3x)}{x\tan(2x)}.
+$$
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Forma factores usando $(1-\cos u)/u^2\to1/2$ y $\tan u/u\to1$.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\frac{1-\cos(3x)}{(3x)^2}\cdot\frac92\cdot\frac{2x}{\tan(2x)}\to(1/2)(9/2)(1)=9/4.
+$$
+
+</details>
+
+## 3. Valor absoluto y laterales
+
+Calcula límites laterales de $|x^2-9|/(x^2-5x+6)$ cuando $x\to3$.
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Factoriza como $|x-3||x+3|/[(x-3)(x-2)]$. El signo de $x-3$ cambia según el lado.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Por la izquierda, $|x-3|=-(x-3)$ y el límite es $-6$. Por la derecha es $6$. Como difieren, no existe límite bilateral.
+
+</details>
+
+## 4. Función a trozos
+
+Para $x<2$, $f(x)=(x^3-8)/(x^2-4)$; para $x>2$, $f(x)=(2x^3-5x^2+x+2)/(x^2-x-2)$. Halla límites laterales en 2.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Izquierda: factoriza $(x-2)(x^2+2x+4)/[(x-2)(x+2)]$, límite 3. Derecha: numerador $(x-2)(2x+1)(x-1)$ y denominador $(x-2)(x+1)$, límite $5/3$. No hay límite bilateral.
+
+</details>
+
+## 5. Continuidad
+
+$$
+f(x)=\frac{x^2-16}{x-4}
+$$
+
+si $x<4$, $ax+b$ si $4\le x\le6$, y $x^2-6x+12$ si $x>6$. Encuentra $a,b$ para continuidad.
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Iguala valor lateral en 4 y 6. El primer límite es 8; el último límite es 12.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$4a+b=8$, $6a+b=12$. Así $a=2$, $b=0$. La fórmula central toma valores 8 y 12 en los extremos, por lo que enlaza continuamente.
+
+</details>
+
+## 6. Límites al infinito y discontinuidades
+
+(a)
+
+$$
+\lim_{x\to\infty}(\sqrt{x^2+4x+1}-x).
+$$
+
+(b)
+
+$$
+\lim_{x\to-\infty}\sqrt{4x^2+1}/(3x-5).
+$$
+
+(c) Clasifica discontinuidades de $(x^2-x-6)/(x^3-3x^2)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+(a) Racionaliza: $(4x+1)/(\sqrt{x^2+4x+1}+x)\to2$. (b) Para $x<0$, $\sqrt{x^2}=|x|=-x$, por tanto límite $-2/3$. (c) Factoriza $(x-3)(x+2)/[x^2(x-3)]$. Hay hueco removible en $x=3$ y asíntota vertical en $x=0$.
+
+</details>
+
+## 7. Límites trigonométricos
+
+(a)
+
+$$
+\lim_{x\to0}(1-\cos4x)/(x\sin3x).
+$$
+
+(b)
+
+$$
+\lim_{x\to\pi/2}\cos x/(x-\pi/2).
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+(a) $8/3$. (b) Con $u=x-\pi/2$, $\cos x=-\sin u$, así el límite es $-1$.
+
+</details>

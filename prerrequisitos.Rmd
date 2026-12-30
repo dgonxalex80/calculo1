@@ -1,0 +1,234 @@
+---
+title: "Prerrequisitos · diagnóstico"
+output: html_document
+---
+
+# Diagnóstico inicial
+
+Intenta resolver sin consultar las respuestas. Usa los resultados para escoger páginas de nivelación.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Repaso**
+
+Simplifica $\frac{x^2-9}{x-3}$ para $x\ne3$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+x+3.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Repaso**
+
+Resuelve:
+
+$$
+2x^2-8=0.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+x=\pm2.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Repaso**
+
+Si $f(x)=\sqrt{x-1}$, ¿cuál es el dominio real?
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+x\ge1.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Repaso**
+
+Calcula $\sin(\pi/6)$ y $\cos(\pi/3)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+ambos $1/2$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Repaso**
+
+Si $s(t)=t^2+2t$, calcula la tasa media de cambio entre $t=1$ y $t=3$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$6$ unidades por unidad de tiempo.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 6 · Básico**
+
+Resuelve
+
+$$
+3(x-2)=2x+5.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Distribuye: $3x-6=2x+5$. Luego $x=11$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 7 · Básico**
+
+Factoriza
+
+$$
+x^2-7x+12.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Busca dos números cuyo producto sea 12 y suma $-7$.
+
+$$
+x^2-7x+12=(x-3)(x-4)
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 8 · Básico**
+
+Calcula el valor exacto de $\tan(\pi/4)+\cos(\pi)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+1-1=0.
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 9 · Intermedio**
+
+Determina el dominio de
+
+$$
+f(x)=\frac{\sqrt{x+2}}{x-1}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Se exige $x\ge-2$ y $x\ne1$.
+
+$$
+D_f=[-2,1)\cup(1,\infty)
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 10 · Intermedio**
+
+Calcula la pendiente de la secante de $f(x)=x^2-1$ entre $x=1$ y $x=4$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+m=\frac{f(4)-f(1)}{4-1}=\frac{15}{3}=5
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 11 · Reto**
+
+Simplifica la expresión para $x\ne0$ y $x>-4$:
+
+$$
+\frac{\sqrt{4+x}-2}{x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Multiplica por $\sqrt{4+x}+2$ arriba y abajo.
+
+$$
+\frac{1}{\sqrt{4+x}+2}
+$$
+
+Esta expresión será útil al estudiar límites.
+
+</details>
+
+</div>
+
+Si hay dificultad en las preguntas de repaso 1–2, repasa [álgebra](pre_algebra.html); en 3, [funciones](pre_funciones.html); en 4, [trigonometría](pre_trigonometria.html); en 5, vuelve a la idea de pendiente antes de iniciar [derivadas](m2_s1_definicion_de_derivada_y_cociente_de_diferencias.html).
+
+## Notación útil
+
+$\mathbb R$ son los reales; $f'(x)$ o $\frac{dy}{dx}$ denota derivada; $\int f(x)\,dx$ es integral indefinida; $\int_a^b f(x)\,dx$ es integral definida. $\lim_{x\to a}$ describe el comportamiento cuando $x$ se aproxima a $a$, incluso si $f(a)$ no está definida.
+
+## Cómo verificar
+
+- Sustituye una solución algebraica en la ecuación original.
+- Compara una derivada con una pendiente numérica cercana.
+- Deriva una antiderivada propuesta para comprobar una integral.
+- Revisa signo, dominio y unidades en problemas aplicados.

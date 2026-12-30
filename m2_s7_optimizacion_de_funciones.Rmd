@@ -1,0 +1,107 @@
+---
+title: "Módulo 2 · Sesión 7: Optimización de funciones"
+output: html_document
+---
+
+# Optimización de funciones
+
+Optimizar significa maximizar o minimizar una función objetivo bajo restricciones. Dibuja, define variables, expresa la restricción, reduce a una variable, determina dominio y calcula puntos críticos y extremos de frontera.
+
+Ejemplo: rectángulo de perímetro 20. $2x+2y=20$, $y=10-x$, área $A=x(10-x)$ con $0<x<10$. $A'=10-2x=0$ da $x=5$, $y=5$; $A''=-2<0$, máximo absoluto de 25 unidades cuadradas (también puede verificarse comparando con los extremos de la frontera).
+
+En ingeniería, verifica unidades, restricciones físicas y si el óptimo es absoluto dentro del dominio factible.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Dos números no negativos suman 30. Maximiza su producto.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Sea $x$ uno de ellos: $P=x(30-x)$, $P'=30-2x$. Máximo en $x=15$ y ambos números son 15; producto 225.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Un rectángulo tiene 80 m de perímetro. Maximiza su área.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$A=x(40-x)$, $A'=40-2x$. Máximo cuando ambos lados son 20 m; área 400 m cuadrados.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Con 60 m de cerca se delimita un rectángulo junto a un río, sin cercar el lado del río. Halla las dimensiones de máxima área.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$2x+y=60$, $A=x(60-2x)$. $A'=60-4x=0$ da $x=15$, $y=30$ m. Área 450 m cuadrados; máximo en $0\le x\le30$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Una caja sin tapa se forma cortando cuadrados de lado $x$ de las esquinas de una lámina cuadrada de 30 cm. Maximiza el volumen.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$V=x(30-2x)^2$, $0<x<15$.
+
+$$
+V'=(30-2x)(30-6x)
+$$
+
+El máximo interior se obtiene en $x=5$ cm, con volumen 2000 cm cúbicos; en los extremos el volumen es cero.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Un cilindro cerrado tiene volumen $250\pi$ cm cúbicos. Minimiza su área superficial.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$h=250/r^2$; $A=2\pi r^2+500\pi/r$.
+
+$$
+A'=4\pi r-\frac{500\pi}{r^2}=0
+$$
+
+Por tanto $r^3=125$ y $r=5$, $h=10$ cm. $A''>0$ para $r>0$, y $A$ crece sin cota en los extremos, así que es mínimo absoluto.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo2.html) · [Inicio](index.html)

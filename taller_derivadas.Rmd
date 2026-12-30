@@ -1,0 +1,113 @@
+---
+title: "Taller · derivadas y aplicaciones"
+output: html_document
+---
+
+# 1. Desde la definición
+
+Usa el cociente de diferencias para derivar $f(x)=x^2-3x$.
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Calcula $[f(x+h)-f(x)]/h$ y simplifica antes de tomar el límite.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f(x+h)-f(x)=2xh+h^2-3h$. Dividir por $h$ da $2x+h-3$; límite $2x-3$.
+
+</details>
+
+# 2. Reglas y cadena
+
+Deriva $y=(x^2+1)^3\sin x$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Producto y cadena: $y'=6x(x^2+1)^2\sin x+(x^2+1)^3\cos x$.
+
+</details>
+
+# 3. Derivación implícita
+
+Para $x^2+xy+y^2=7$, encuentra $dy/dx$.
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+Deriva $xy$ con regla del producto y $y^2$ con cadena.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$2x+y+xy'+2yy'=0$, así $y'=-(2x+y)/(x+2y)$ si denominador no es cero.
+
+</details>
+
+# 4. Extremos y concavidad
+
+Analiza $f(x)=x^3-3x$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f'=3(x-1)(x+1)$: crece en $(-\infty,-1)$ y $(1,\infty)$; decrece en $(-1,1)$. Máximo local $f(-1)=2$, mínimo local $f(1)=-2$. $f''=6x$: inflexión en $(0,0)$.
+
+</details>
+
+# 5. Optimización
+
+Un rectángulo tiene perímetro 40 m. Encuentra dimensiones de máxima área.
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+$x+y=20$, $A=xy=x(20-x)$.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$A'=20-2x=0$ da $x=10$, $y=10$. Área máxima $100\,m^2$.
+
+</details>
+
+# 6. Tasas relacionadas
+
+Una escalera de 5 m se apoya en una pared. La base se aleja a 0.6 m/s. ¿A qué velocidad baja la parte superior cuando la base está a 3 m?
+
+<details class="exercise-hint">
+<summary><span class="when-closed">Mostrar pista</span><span class="when-open">Ocultar pista</span></summary>
+
+$x^2+y^2=25$. Deriva respecto al tiempo, y usa $y=4$ cuando $x=3$.
+
+</details>
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$2x x'+2y y'=0$, $y'=-(x/y)x'=-(3/4)(0.6)=-0.45$ m/s. La altura disminuye a 0.45 m/s.
+
+</details>
+
+# 7. L’Hôpital
+
+Calcula
+
+$$
+\lim_{x\to0}(e^x-1-x)/x^2.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Forma $0/0$. Dos aplicaciones: primera da $(e^x-1)/(2x)$, aún $0/0$; segunda da $e^x/2\to1/2$.
+
+</details>

@@ -1,0 +1,139 @@
+---
+title: "Módulo 1 · Sesión 2: Leyes de límites y técnicas algebraicas"
+output: html_document
+---
+
+# Leyes de límites y técnicas algebraicas
+
+Si $\lim f=L$ y $\lim g=M$, entonces límites de suma, producto y cociente (si $M\ne0$) se calculan con las operaciones correspondientes. Polinomios son continuos, así que se evalúan por sustitución directa.
+
+## Indeterminación $0/0$
+
+No es una respuesta; indica que hay que transformar. Ejemplo:
+
+$$\lim_{x\to3}\frac{x^2-9}{x-3}=\lim_{x\to3}(x+3)=6.$$
+
+La cancelación es válida para $x\ne3$, precisamente el entorno usado para el límite.
+
+## Racionalización
+
+$$
+\lim_{x\to0}\frac{\sqrt{1+x}-1}{x}.
+$$
+
+Multiplica por conjugado:
+
+$$
+\frac{1}{\sqrt{1+x}+1},
+$$
+
+así el límite es $1/2$.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Calcula
+
+$$
+\lim_{x\to2}(3x^2-4x+1).
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Por continuidad de polinomios: $12-8+1=5$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Calcula
+
+$$
+\lim_{x\to5}\frac{x^2-25}{x-5}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Factoriza y cancela $x-5$ cuando $x\ne5$. Límite de $x+5$: 10.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Evalúa
+
+$$
+\lim_{x\to0}\frac{\sqrt{9+x}-3}{x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Conjugado: $1/(\sqrt{9+x}+3)$. Límite $1/6$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Calcula
+
+$$
+\lim_{x\to2}\frac{x^3-8}{x^2-4}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+\lim_{x\to2}\frac{x^2+2x+4}{x+2}=\frac{12}{4}=3
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Evalúa
+
+$$
+\lim_{x\to0}\frac{\frac1{2+x}-\frac12}{x}.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Unifica fracciones: numerador $-x/[2(2+x)]$. Cancelando:
+
+$$
+\lim_{x\to0}\frac{-1}{2(2+x)}=-\frac14
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo1.html) · [Inicio](index.html)

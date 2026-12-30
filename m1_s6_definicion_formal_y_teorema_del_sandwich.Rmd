@@ -1,0 +1,117 @@
+---
+title: "Módulo 1 · Sesión 6: Definición formal y teorema del sándwich"
+output: html_document
+---
+
+# Definición formal y teorema del sándwich
+
+La definición $\varepsilon$-$\delta$ dice que para todo $\varepsilon>0$ existe $\delta>0$ tal que $0<|x-a|<\delta$ implica $|f(x)-L|<\varepsilon$. El $\delta$ controla qué tan cerca tomamos la entrada para garantizar una tolerancia $\varepsilon$ en la salida.
+
+Teorema del sándwich: si $g(x)\le f(x)\le h(x)$ cerca de $a$ y ambos extremos tienden a $L$, entonces $f$ también tiende a $L$. Ejemplo: $-|x|\le x\sin(1/x)\le|x|$ da límite 0 en 0.
+
+La definición formal sustenta las leyes de límites; las técnicas algebraicas son atajos válidos una vez establecidos esos teoremas.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Para $f(x)=4x-1$ en $x=2$, elige un $\delta$ que asegure $|f(x)-7|<0.08$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$|f(x)-7|=4|x-2|$. Sirve $\delta=0.02$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Aplica el teorema del sándwich a
+
+$$
+\lim_{x\to0}x^2\cos(1/x).
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+-x^2\le x^2\cos(1/x)\le x^2
+$$
+
+Los extremos tienden a 0; límite 0.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Demuestra con $\varepsilon$ y $\delta$ que
+
+$$
+\lim_{x\to3}(2x+5)=11.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Para cualquier $\varepsilon>0$, elige $\delta=\varepsilon/2$. Si $0<|x-3|<\delta$, entonces $|2x+5-11|=2|x-3|<\varepsilon$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Evalúa
+
+$$
+\lim_{x\to\infty}\frac{\sin x}{x}
+$$
+
+mediante cotas.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Para $x>0$, $-1/x\le\sin x/x\le1/x$. Ambos extremos tienden a 0.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Demuestra formalmente $\lim_{x\to2}x^2=4$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Si $|x-2|<1$, entonces $|x+2|<5$. Elige $\delta=\min\{1,\varepsilon/5\}$. Así,
+
+$$
+|x^2-4|=|x-2||x+2|<5\delta\le\varepsilon.
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo1.html) · [Inicio](index.html)

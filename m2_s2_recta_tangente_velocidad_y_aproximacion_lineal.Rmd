@@ -1,0 +1,117 @@
+---
+title: "Módulo 2 · Sesión 2: Recta tangente, velocidad y aproximación lineal"
+output: html_document
+---
+
+# Recta tangente, velocidad y aproximación lineal
+
+La pendiente de tangente en $x=a$ es $f'(a)$. La recta tangente: $y-f(a)=f'(a)(x-a)$. Si posición $s(t)$, velocidad instantánea $v(t)=s'(t)$ y aceleración $a(t)=s''(t)$.
+
+La aproximación lineal cerca de $a$ es $f(x)\approx f(a)+f'(a)(x-a)$. Para $\sqrt{4.1}$, usa $f(x)=\sqrt x$, $a=4$: $2+(1/4)(0.1)=2.025$, aproximación cercana al valor real.
+
+La diferencial $dy=f'(x)dx$ estima el cambio de salida para cambio pequeño $dx$.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Encuentra la recta tangente a $f(x)=x^2$ en $x=3$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f(3)=9$, $f'(3)=6$.
+
+$$
+y-9=6(x-3)
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Si $s(t)=4t^2+2t$ metros, encuentra la velocidad a los 3 s.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$v(t)=8t+2$.
+
+$$
+v(3)=26\ \mathrm{m/s}
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Aproxima $\sqrt{16.4}$ mediante linealización alrededor de 16.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$f(16)=4$, $f'(16)=1/8$.
+
+$$
+L(16.4)=4+\frac18(0.4)=4.05
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Calcula la recta normal a $f(x)=x^3$ en $x=1$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Tangente de pendiente 3, normal de pendiente $-1/3$.
+
+$$
+y-1=-\frac13(x-1)
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+El radio de una esfera mide 10 cm con error pequeño de hasta 0.02 cm. Estima el error absoluto máximo del volumen mediante diferenciales.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$V=\frac43\pi r^3$, $dV=4\pi r^2dr$.
+
+$$
+|dV|\approx4\pi(100)(0.02)=8\pi\ \mathrm{cm^3}
+$$
+
+Es una estimación lineal, no una cota exacta.
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo2.html) · [Inicio](index.html)

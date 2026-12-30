@@ -1,0 +1,127 @@
+---
+title: "Módulo 3 · Sesión 1: Antiderivadas e integral indefinida"
+output: html_document
+---
+
+# Antiderivadas e integral indefinida
+
+Una antiderivada $F$ de $f$ satisface $F'=f$. La integral indefinida representa la familia: $\int f(x)dx=F(x)+C$.
+
+Regla de potencias:
+
+$$
+\int x^n dx=x^{n+1}/(n+1)+C
+$$
+
+para $n\ne-1$; $\int dx/x=\ln|x|+C$. Comprueba derivando.
+
+$$
+\int(3x^2-2\cos x)dx=x^3-2\sin x+C.
+$$
+
+La constante es necesaria porque derivar elimina constantes.
+
+## Práctica escalonada {#practica-escalonada}
+
+Resuelve cada ejercicio en tu cuaderno antes de desplegar su respuesta. Justifica las operaciones, los teoremas utilizados y las unidades cuando corresponda.
+
+<div class="exercise">
+
+**Ejercicio 1 · Básico**
+
+Calcula
+
+$$
+\int(6x^2-4x+3)\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+2x^3-2x^2+3x+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 2 · Básico**
+
+Calcula
+
+$$
+\int(4e^x-2\sin x)\,dx.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+4e^x+2\cos x+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 3 · Intermedio**
+
+Integra
+
+$$
+\int\left(3\sqrt{x}+\frac2{x}\right)\,dx,\quad x>0.
+$$
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$$
+2x^{3/2}+2\ln x+C
+$$
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 4 · Intermedio**
+
+Encuentra $F$ tal que $F'(x)=4x^3-2$ y $F(1)=5$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+$F=x^4-2x+C$. Sustituye: $1-2+C=5$, $C=6$. Así $F(x)=x^4-2x+6$.
+
+</details>
+
+</div>
+
+<div class="exercise">
+
+**Ejercicio 5 · Reto**
+
+Un móvil tiene aceleración $a(t)=6t+2$ m/s cuadrados, velocidad inicial 4 m/s y posición inicial 1 m. Encuentra $v(t)$ y $s(t)$.
+
+<details class="exercise-answer">
+<summary><span class="when-closed">Mostrar respuesta</span><span class="when-open">Ocultar respuesta</span></summary>
+
+Integra dos veces aplicando las condiciones iniciales.
+
+$$
+v(t)=3t^2+2t+4,\qquad s(t)=t^3+t^2+4t+1
+$$
+
+</details>
+
+</div>
+
+---
+
+[Volver al módulo](modulo3.html) · [Inicio](index.html)
